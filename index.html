@@ -358,7 +358,7 @@ details.extra[open] summary .arw{transform:rotate(90deg)}
 .vlab{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--mut);margin:0 4px 8px}
 .vlab .dotp{width:7px;height:7px;border-radius:50%;background:var(--c1,#2b62d9);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1,#2b62d9) 22%,transparent)}
 .vp{position:relative;background:#05080d;border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh2);border:1px solid var(--line)}
-.vp video{display:block;width:100%;max-height:min(68vh,560px);aspect-ratio:9/16;object-fit:contain;background:#000;cursor:pointer}
+.vp video{display:block;width:100%;max-height:min(64vh,540px);aspect-ratio:9/16;object-fit:contain;background:#000;cursor:pointer}
 .vbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:0;background:rgba(10,16,24,.62);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);transition:transform .16s,opacity .16s;z-index:2}
 .vbig svg{width:30px;height:30px;fill:#fff;margin-left:2px}
 .vbig:active{transform:translate(-50%,-50%) scale(.93)}
@@ -1528,7 +1528,8 @@ function initVP(){
   const show=()=>{vp.classList.remove('hide-ctl');clearTimeout(hideT);if(!v.paused)hideT=setTimeout(()=>vp.classList.add('hide-ctl'),2600);};
   const sync=()=>{const d=v.duration||0,p=d?v.currentTime/d:0;seek.value=Math.round(p*1000);seek.style.setProperty('--p',(p*100)+'%');vt.textContent=vfmt(v.currentTime)+' / '+vfmt(d);};
   const syncPlay=()=>{const p=v.paused;bPlay.innerHTML=p?svgPlay:svgPause;big.style.display=p?'':'none';show();};
-  v.addEventListener('play',()=>{try{if(player&&!player.paused)player.pause();}catch(e){}syncPlay();});
+  const reveal=()=>{const r=vp.getBoundingClientRect();if(r.top<8||r.bottom>window.innerHeight-8){try{vp.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}}};
+  v.addEventListener('play',()=>{try{if(player&&!player.paused)player.pause();}catch(e){}reveal();syncPlay();});
   v.addEventListener('pause',syncPlay);
   v.addEventListener('timeupdate',sync);
   v.addEventListener('loadedmetadata',sync);
