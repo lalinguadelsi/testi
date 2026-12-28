@@ -1862,11 +1862,22 @@ bindMain();
 $("#theme").addEventListener("click",toggleTheme);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pickVoice();});
 
-/* audio clips arrive in a separate deferred file: re-render once they land */
+/* the 201 clips arrive in a separate deferred file: add the per-sentence play buttons
+   that were skipped while the clips were still downloading (no re-render, playback untouched) */
 window.__audioLoaded=function(){
   if(!window.SENT_AUDIO)return;
   for(const k in window.SENT_AUDIO)SENT_AUDIO[k]=window.SENT_AUDIO[k];
-  try{renderText();}catch(e){}
+  const t=TEXTS[cur];if(!t)return;
+  $$('#host .sent[data-i]').forEach(row=>{
+    const i=+row.dataset.i;
+    if(!SENT_AUDIO[clipKey(t,i)])return;
+    const hd=row.querySelector('.hd');
+    if(hd&&!hd.querySelector('[data-act="sent"]')){
+      const b=document.createElement('button');
+      b.className='play';b.dataset.act='sent';b.dataset.i=i;b.setAttribute('aria-label','نطق');
+      b.innerHTML=ic('play');hd.appendChild(b);
+    }
+  });
 };
 </script>
 </body>
