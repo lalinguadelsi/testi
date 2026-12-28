@@ -1534,7 +1534,15 @@ function initVP(){
   v.addEventListener('timeupdate',sync);
   v.addEventListener('loadedmetadata',sync);
   v.addEventListener('progress',sync);
-  v.addEventListener('error',()=>{msg.hidden=false;big.style.display='none';});
+  v.addEventListener('error',async()=>{
+    msg.hidden=false;big.style.display='none';
+    let missing=false;
+    try{const r=await fetch(v.currentSrc||v.src,{method:'HEAD'});missing=(r.status===404||r.status===410);}catch(e){}
+    msg.innerHTML=missing
+      ? '<b>فيديو الشرح هيوصل قريب</b><span>النص والتمارين شغالين عادي</span>'
+      : '<b>الفيديو مش راضي يفتح</b><span>يمكن النت قطع — اضغط هنا للمحاولة تاني</span>';
+    msg.onclick=()=>{if(missing)return;msg.hidden=true;big.style.display='';v.load();v.play().catch(function(){});};
+  });
   v.addEventListener('click',()=>{v.paused?v.play():v.pause();});
   big.addEventListener('click',e=>{e.stopPropagation();v.play();});
   seek.addEventListener('input',()=>{if(v.duration)v.currentTime=seek.value/1000*v.duration;});
