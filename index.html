@@ -519,6 +519,46 @@ details.extra[open] summary .arw{transform:rotate(90deg)}
   .hbg *{animation:none!important}
 }
 
+/* ===== intro ===== */
+.intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 0%,#0b1b3a 0%,#0a1226 55%,#070b18 100%);
+  overflow:hidden;transition:opacity .45s ease,visibility .45s}
+.intro.out{opacity:0;visibility:hidden}
+.in-tri{position:absolute;top:0;left:0;right:0;height:5px;display:flex}
+.in-tri::before,.in-tri::after,.in-tri{background:linear-gradient(90deg,#009246 0 33.3%,#f7f7f7 33.3% 66.6%,#ce2b37 66.6% 100%)}
+.in-tri.bot{top:auto;bottom:0}
+.in-inner{position:relative;text-align:center;padding:0 18px;max-width:420px;width:100%}
+.in-kick{color:#9fb4d8;font:600 11.5px/1.6 Georgia,serif;letter-spacing:.14em;text-transform:uppercase;
+  animation:infade .7s ease both .1s}
+.in-t{margin:8px 0 0;color:#fff;font:800 clamp(20px,6vw,26px)/1.35 inherit;
+  animation:infade .7s ease both .28s}
+.in-line{width:64px;height:3px;border-radius:2px;margin:14px auto 20px;
+  background:linear-gradient(90deg,#009246,#f7f7f7,#ce2b37);animation:ingrow .6s ease both .45s}
+.in-cast{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px}
+.in-cast span{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--c);
+  opacity:0;transform:translateY(10px) scale(.9);animation:inpop .55s cubic-bezier(.2,.8,.3,1) both}
+.in-cast svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.in-cast b{font:600 9.5px/1.2 inherit;color:#cfd9ee;letter-spacing:0}
+.in-cast .ic1{animation-delay:.55s}.in-cast .ic2{animation-delay:.72s}.in-cast .ic3{animation-delay:.89s}
+.in-cast .ic4{animation-delay:1.06s}.in-cast .ic5{animation-delay:1.23s}.in-cast .ic6{animation-delay:1.40s}
+.in-cast .ic7{animation-delay:1.57s}.in-cast .ic8{animation-delay:1.74s}.in-cast .ic9{animation-delay:1.91s}
+.in-hint{color:#7f8fb0;font-size:11px;margin-top:22px;animation:infade .6s ease both 2.3s}
+@keyframes infade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes ingrow{from{width:0;opacity:0}to{width:64px;opacity:1}}
+@keyframes inpop{to{opacity:1;transform:none}}
+@keyframes inwig{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.in-fall{animation:infall 2.6s ease-in-out infinite}
+@keyframes infall{0%,60%,100%{opacity:.4;transform:translateY(-1px)}80%{opacity:1;transform:translateY(2px)}}
+.in-wv{animation:inwave 1.8s ease-in-out infinite}
+.in-wv2{animation:inwave 1.8s ease-in-out infinite .3s}
+@keyframes inwave{0%,100%{opacity:.35}50%{opacity:1}}
+.in-bird{animation:inwig 3.4s ease-in-out infinite;transform-origin:15px 5px}
+@media (prefers-reduced-motion: reduce){
+  .intro *{animation:none!important;opacity:1!important;transform:none!important}
+  .intro{transition:none}
+}
+
 
 /* ---------- video player (site build) ---------- */
 .vsec{margin:16px 0 2px}
@@ -566,6 +606,29 @@ window.addEventListener('load',function(){setTimeout(function(){window.__loadAud
 </script>
 </head>
 <body>
+<div class="intro" id="intro" role="dialog" aria-label="مقدمة">
+  <div class="in-tri"></div>
+  <div class="in-inner">
+    <div class="in-kick">La Lingua del Sì · I testi</div>
+    <h2 class="in-t">نصوص إيطالي — الفرقة الأولى</h2>
+    <div class="in-line"></div>
+    <div class="in-cast">
+      <span class="ic1" style="--c:#2b62d9"><svg viewBox="0 0 24 24"><path d="M4 10.4c1.8-3.6 4.4-5.4 8-5.4s6.2 1.8 8 5.4z"/><path d="M12 10.4v6a2 2 0 0 0 4 0"/><circle cx="12" cy="17.6" r="1.6"/></svg><b>Cion Cion</b></span>
+      <span class="ic2" style="--c:#6d28d9"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2"/><path d="M12 10.2v6M12 12.4l-3 3M12 12.4l3 3M12 16.2l-2 4M12 16.2l2 4"/><path d="M8.8 6.2c-1 .8-1.4 1.8-1.4 2.8M15.2 6.2c1 .8 1.4 1.8 1.4 2.8"/></svg><b>Bianca</b></span>
+      <span class="ic3" style="--c:#0f766e"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.4"/><path d="M8.6 4v17M11.6 9h4.6M11.6 12.6h4.6M11.6 16.2h3"/></svg><b>Giulio</b></span>
+      <span class="ic4" style="--c:#e11d48"><svg viewBox="0 0 24 24"><path d="M4 6.6h12.4a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9.4L6 18.4v-2.8H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/><circle cx="7.6" cy="11.2" r="1"/><circle cx="11.2" cy="11.2" r="1"/><circle cx="14.8" cy="11.2" r="1"/></svg><b>Matteo</b></span>
+      <span class="ic5" style="--c:#b45309"><svg viewBox="0 0 24 24"><path d="M3.4 9.4 5.6 5.2l2.9 2.9L10.4 6.4l1.8 1.2 2-2.4 2.2 4.2c0 5.9-3.2 10.2-6.9 10.2S3.4 15.3 3.4 9.4z"/><circle cx="19" cy="16" r="3.2"/><path d="M16.2 13.6l-1-1.4M18.4 13l.2-1.8M21 13.6l1.2-1.4"/></svg><b>Volpe</b></span>
+      <span class="ic6" style="--c:#166534"><svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="4.6"/><circle cx="7" cy="8.6" r="1.7"/><circle cx="11" cy="8.6" r="1.7"/><path d="M7.4 15.4c1.2.9 2.6.9 3.8 0"/><path d="M17.6 8.4c2.2 0 3.8 1.8 3.8 4s-1.6 4-3.8 4"/></svg><b>Rana</b></span>
+      <span class="ic7" style="--c:#0369a1"><svg viewBox="0 0 24 24"><circle cx="10" cy="5.4" r="2.2"/><path d="M10 7.8v5.6l3.2 2.4M10 13.4 7 17.6"/><circle class="in-fall" cx="18.4" cy="10.6" r="1.4"/></svg><b>Distratto</b></span>
+      <span class="ic8" style="--c:#9d174d"><svg viewBox="0 0 24 24"><rect x="9.4" y="3" width="5.2" height="9" rx="2.6"/><path d="M6.2 11.4a5.8 5.8 0 0 0 11.6 0"/><path d="M12 17.2v3.4"/><path class="in-wv" d="M3.6 9.6c-.6 1.6-.6 3.2 0 4.8"/><path class="in-wv2" d="M20.4 9.6c.6 1.6.6 3.2 0 4.8"/></svg><b>Sofia</b></span>
+      <span class="ic9" style="--c:#1e3a8a"><svg viewBox="0 0 24 24"><path d="M4.6 9.4h14.8v8.2a2.8 2.8 0 0 1-2.8 2.8H7.4a2.8 2.8 0 0 1-2.8-2.8z"/><path d="M8.6 9.4c1.2-2.6 2.4-3.9 3.4-3.9s2.2 1.3 3.4 3.9"/><path class="in-bird" d="M15.4 4.4c1.4-1.4 3-1.4 4.4 0"/></svg><b>Nonimporta</b></span>
+    </div>
+    <div class="in-hint">اضغط في أي مكان للمتابعة</div>
+  </div>
+  <div class="in-tri bot"></div>
+</div>
+
+
 <div class="app">
 
 <header class="hh">
@@ -2198,6 +2261,24 @@ renderGuide();
 bindMain();
 $("#theme").addEventListener("click",toggleTheme);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pickVoice();});
+
+
+/* ---------- intro ---------- */
+(function initIntro(){
+  const el=document.getElementById("intro");
+  if(!el)return;
+  const rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let done=false;
+  const hide=()=>{
+    if(done)return; done=true;
+    el.classList.add("out");
+    setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el);},480);
+  };
+  el.addEventListener("click",hide);
+  el.addEventListener("touchstart",hide,{passive:true});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="Enter"||e.key===" ")hide();});
+  setTimeout(hide, rm?1100:3600);
+})();
 
 /* the 201 clips arrive in a separate deferred file: add the per-sentence play buttons
    that were skipped while the clips were still downloading (no re-render, playback untouched) */
