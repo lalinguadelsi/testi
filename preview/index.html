@@ -1527,7 +1527,7 @@ function renderChips(){$("#chips").innerHTML=chipsHTML();}
 
 
 /* ---------- video player (site build) ---------- */
-const VPFX="../video/";
+const VPFX="/testi/video/";
 const VRATES=[0.75,1,1.25,1.5];
 const svgPlay='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 const svgPause='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
@@ -1540,7 +1540,7 @@ function videoSecHTML(t){
   const n=TEXTS.indexOf(t)+1;
   return '<div class="vsec"><div class="vlab"><span class="dotp"></span>فيديو شرح النص · Testo '+esc(t.n)+'</div>'+
   '<div class="vp" id="vp">'+
-    '<video id="vplayer" playsinline webkit-playsinline preload="metadata" src="video/NT'+n+'.mp4"></video>'+
+    '<video id="vplayer" playsinline webkit-playsinline preload="metadata" src="'+VPFX+'NT'+n+'.mp4"></video>'+
     '<div class="vmsg" id="vmsg" hidden><b>فيديو الشرح هيوصل قريب</b><span>النص والتمارين شغالين عادي</span></div>'+
     '<button class="vbig" id="vbig" type="button" aria-label="تشغيل">'+svgPlay+'</button>'+
     '<input class="vseek" id="vseek" type="range" min="0" max="1000" step="1" value="0" aria-label="شريط الوقت">'+
