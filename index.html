@@ -590,6 +590,9 @@ details.extra[open] summary .arw{transform:rotate(90deg)}
   text-shadow:0 .09em .18em rgba(16,9,2,.95),0 0 .6em rgba(16,9,2,.8),0 0 .18em rgba(16,9,2,.95)}
 .in-nm::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);
   width:62%;height:1.5px;background:#c4622f;border-radius:2px;opacity:.92}
+.in-hint{margin-top:calc(var(--w)*0.042);text-align:center;
+  font:600 calc(var(--w)*0.030)/1.5 inherit;color:rgba(255,255,255,.5);letter-spacing:.02em}
+html.intro-open,html.intro-open body{overflow:hidden;height:100%}
 @media (max-height:740px){
   .in-stage{--w:min(96vw,calc(75vh*0.5625),540px)}
 }
@@ -669,6 +672,7 @@ window.addEventListener('load',function(){setTimeout(function(){window.__loadAud
       <span class="in-nm" style="--x:29.70%;--y:73.87%;--c:#4ade80">Rana</span>
       <span class="in-nm" style="--x:65.90%;--y:78.21%;--c:#93c5fd">Nonimporta</span>
     </div>
+    <div class="in-hint">دوس في أي مكان عشان تبدأ</div>
   </div>
 </div>
 
@@ -2370,13 +2374,14 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)pickVoice(
   const hide=()=>{
     if(done)return; done=true;
     el.classList.add("out");
+    document.documentElement.classList.remove("intro-open");
     setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el);},520);
   };
   el.addEventListener("click",hide);
   el.addEventListener("touchstart",hide,{passive:true});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="Enter"||e.key===" "||e.key==="Enter")hide();});
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("go")));
-  setTimeout(hide, 3000);
+  document.documentElement.classList.add("intro-open");
 })();
 
 /* the 201 clips arrive in a separate deferred file: add the per-sentence play buttons
