@@ -394,7 +394,18 @@ details.extra[open] summary .arw{transform:rotate(90deg)}
 @media (max-width:430px){.vb{width:34px}.vb svg{width:19px}.vrate{width:40px}.vt{font-size:11px}}
 
 </style>
-<script src="audio.js" defer></script>
+<script>
+/* load the clips after the page has painted, and retry if the network drops */
+window.__loadAudio=function(n){
+  n=n||0;
+  var s=document.createElement('script');
+  s.src='audio.js';s.async=true;
+  s.onload=function(){if(window.__audioLoaded)window.__audioLoaded();};
+  s.onerror=function(){if(n<2)setTimeout(function(){window.__loadAudio(n+1);},1500);};
+  document.head.appendChild(s);
+};
+window.addEventListener('load',function(){setTimeout(function(){window.__loadAudio(0);},0);});
+</script>
 </head>
 <body>
 <div class="app">
