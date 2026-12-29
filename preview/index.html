@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1219">
+<title>نصوص إيطالي — الفرقة الأولى</title>
+<style>
+:root{
+  --bg:#f4f7fb; --bg2:#eaf0f8; --card:#ffffff; --ink:#111a26; --mut:#5a6b80;
+  --line:#e4eaf3; --line2:#d6dfec;
+  --ok:#0e9f6e; --okbg:#e6f8f0; --no:#d92d20; --nobg:#fdecea;
+  --acc:#2b62d9;
+  --sh:0 1px 2px rgba(16,24,40,.05), 0 10px 26px -16px rgba(16,24,40,.35);
+  --sh2:0 2px 6px rgba(16,24,40,.06), 0 18px 40px -22px rgba(16,24,40,.45);
+  --r:20px; --r2:14px;
+}
+[data-theme="dark"]{
+  --bg:#0b1118; --bg2:#0f1721; --card:#151e2a; --ink:#e9f0f8; --mut:#95a7bd;
+  --line:#212e3e; --line2:#2b3b4e;
+  --ok:#3ddc97; --okbg:#0f2c22; --no:#ff7b72; --nobg:#33191a;
+  --sh:0 1px 2px rgba(0,0,0,.5), 0 12px 30px -18px rgba(0,0,0,.9);
+  --sh2:0 2px 8px rgba(0,0,0,.55), 0 22px 48px -24px rgba(0,0,0,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16.5px/1.75 "SF Arabic","Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:40px;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(680px 420px at 100% -8%, color-mix(in srgb, var(--acc) 16%, transparent), transparent 70%),
+    radial-gradient(560px 380px at -10% 4%, color-mix(in srgb, #7c3aed 12%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--bg), var(--bg2) 60%, var(--bg));
+}
+.app{max-width:760px;margin:0 auto;padding:0 14px}
+
+/* ---------- header ---------- */
+.hh{padding:15px 4px 8px}
+.hh-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{
+  width:40px;height:40px;flex:none;border-radius:13px;
+  background:linear-gradient(140deg,#2b62d9,#7c3aed 55%,#e78a1e);
+  display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(43,98,217,.85)
+}
+.logo svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand h1{margin:0;font-weight:800;font-size:clamp(15px,4.4vw,17.5px);line-height:1.25;font-family:inherit;letter-spacing:0;direction:rtl;text-align:right}
+.brand>div{min-width:0}
+.brand p{margin:1px 0 0;color:var(--mut);font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.icon-btn{
+  flex:none;width:42px;height:42px;border-radius:13px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+  box-shadow:var(--sh);transition:transform .18s ease, border-color .18s
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stats{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.stat{
+  display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mut);
+  background:color-mix(in srgb, var(--card) 78%, transparent);
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px;backdrop-filter:blur(6px)
+}
+.stat b{color:var(--ink);font-size:12.5px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+
+/* ---------- main tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:30;display:flex;gap:6px;padding:9px 2px;margin:6px 0 2px;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(14px) saturate(1.3);
+  border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.tabs button{
+  flex:1;font:600 12.5px/1.25 inherit;font-family:inherit;color:var(--mut);white-space:nowrap;
+  background:transparent;border:1px solid transparent;border-radius:13px;padding:10px 3px;cursor:pointer;
+  transition:all .2s ease
+}
+.tabs button.on{
+  color:#fff;background:linear-gradient(140deg,#2b62d9,#4b46e0);
+  box-shadow:0 10px 22px -14px rgba(43,98,217,.9);border-color:transparent
+}
+.view{display:none;animation:fade .26s ease both}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 24px),transparent);
+  mask-image:linear-gradient(to left,#000 calc(100% - 24px),transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;display:flex;align-items:center;gap:7px;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:8px 13px 8px 10px;font:600 13.5px/1 inherit;font-family:inherit;color:var(--mut);
+  box-shadow:var(--sh);transition:all .2s ease;white-space:nowrap
+}
+.chip .n{
+  width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+  font-size:11.5px;font-weight:700;color:#fff;background:var(--c);flex:none
+}
+.chip.on{color:#fff;background:var(--c);border-color:transparent;box-shadow:0 10px 24px -14px var(--c)}
+.chip.on .n{background:rgba(255,255,255,.24)}
+
+/* ---------- text hero ---------- */
+.thero{
+  position:relative;overflow:hidden;border-radius:24px;padding:17px 18px 15px;color:#fff;
+  background:
+    radial-gradient(150px 150px at 88% 4%, color-mix(in srgb,var(--c2) 96%, transparent), transparent 66%),
+    radial-gradient(260px 210px at 112% 122%, color-mix(in srgb,var(--c2) 52%, transparent), transparent 72%),
+    linear-gradient(160deg, color-mix(in srgb,var(--c1) 80%, #05070c) 0%, var(--c1) 72%, color-mix(in srgb,var(--c1) 88%, var(--c2)) 100%);
+  box-shadow:var(--sh2);margin-bottom:14px
+}
+.thero .wm{
+  position:absolute;inset-inline-end:10px;bottom:-30px;font:800 104px/1 Georgia,serif;
+  color:#fff;opacity:.13;direction:ltr;pointer-events:none;letter-spacing:-2px
+}
+.thero.mini{padding:12px 15px;margin-bottom:10px;border-radius:20px}
+.thero.mini .wm{font-size:74px;bottom:-18px;opacity:.12}
+.thero.mini h2{font-size:20px;margin:1px 0 0}
+.thero.mini .kicker{font-size:10.5px;letter-spacing:1.2px}
+.thero.mini .mini-in{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.thero.mini .mini-p{text-align:center;flex:none;background:rgba(255,255,255,.16);border-radius:12px;padding:5px 10px;line-height:1.2}
+.thero.mini .mini-p b{font-size:15px;display:block}
+.thero.mini .mini-p small{font-size:10px;opacity:.85}
+.thero::after{
+  content:"";position:absolute;inset:auto -40px -70px auto;width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.10);filter:blur(1px)
+}
+.thero .kicker{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;opacity:.85;direction:ltr;text-align:left}
+.thero h2{margin:3px 0 2px;font:700 25px/1.2 Georgia,serif;direction:ltr;text-align:left;letter-spacing:.2px}
+.thero .meta{font-size:12.5px;opacity:.9;direction:ltr;text-align:left}
+.thero .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:13px;overflow:hidden}
+.thero .bar i{display:block;height:100%;width:0;border-radius:99px;background:#fff;transition:width .35s ease}
+.thero .barlab{font-size:11.5px;opacity:.9;margin-top:5px}
+
+/* ---------- sub tabs ---------- */
+.sub{display:flex;gap:6px;margin:0 0 12px;background:color-mix(in srgb,var(--card) 70%,transparent);padding:5px;border-radius:15px;border:1px solid var(--line)}
+.sub button{
+  flex:1;font:600 13px/1 inherit;font-family:inherit;color:var(--mut);background:transparent;
+  border:0;border-radius:11px;padding:10px 4px;cursor:pointer;transition:all .18s
+}
+.sub button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+
+/* ---------- audio bar ---------- */
+.abar{
+  display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:15px;padding:9px 12px;margin-bottom:11px;box-shadow:var(--sh)
+}
+.abar .lab{font-size:12.5px;color:var(--mut);flex:none}
+.abar input[type=range]{flex:1;accent-color:var(--acc);height:26px}
+.abar b{font-size:12.5px;min-width:34px;text-align:center;color:var(--ink)}
+.btn{
+  font:600 13.5px/1 inherit;font-family:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);transition:all .18s;display:inline-flex;align-items:center;gap:7px
+}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(140deg,var(--c1,#2b62d9),var(--c2,#4b46e0));color:#fff;border-color:transparent;box-shadow:0 10px 22px -14px rgba(43,98,217,.9)}
+.btn.ghost{background:transparent}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn svg .f{fill:currentColor;stroke:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---------- sentences ---------- */
+.sent{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);
+  padding:12px 13px 11px;margin-bottom:9px;box-shadow:var(--sh);
+  transition:box-shadow .22s, border-color .22s, transform .22s
+}
+.sent.playing{border-color:var(--c1);box-shadow:0 0 0 2px color-mix(in srgb,var(--c1) 35%,transparent),var(--sh2)}
+.sent.playing::before{content:"";position:absolute;inset-inline-start:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:var(--c1)}
+.sent .it{
+  direction:ltr;text-align:left;font:19px/1.72 Georgia,"Times New Roman",serif;letter-spacing:.1px;
+  color:var(--ink);overflow-wrap:break-word
+}
+.sent .ar{color:var(--mut);font-size:15px;margin-top:6px;line-height:1.75}
+.sent .hd{display:flex;align-items:flex-start;gap:8px}
+.sent .hd .it{flex:1}
+.play{
+  flex:none;width:34px;height:34px;border-radius:11px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--c1) 8%,var(--card));color:var(--c1);
+  display:grid;place-items:center;cursor:pointer;transition:all .18s
+}
+.play:active{transform:scale(.92)}
+.play svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.w{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .15s,color .15s,transform .15s;display:inline-block}
+.w:hover,.w.hl{background:color-mix(in srgb,var(--c1) 18%,transparent)}
+.w.pop{transform:scale(1.22);background:var(--c1);color:#fff}
+.hidear .sent .ar{display:none}
+.hint{color:var(--mut);font-size:12.5px;text-align:center;margin:10px 0 4px}
+
+/* ---------- words table ---------- */
+.wt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.wt .r{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line)}
+.wt .r:last-child{border-bottom:0}
+.wt .r .it{flex:1;direction:ltr;text-align:left;font:17.5px Georgia,serif}
+.wt .r .ar{flex:1;font-size:14.5px;color:var(--mut);text-align:right}
+.wt .r .play{width:30px;height:30px;border-radius:9px}
+
+/* ---------- flashcards ---------- */
+.fc{
+  perspective:1400px;margin:6px 0 12px;cursor:pointer;user-select:none
+}
+.fc .in{
+  position:relative;width:100%;min-height:230px;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,.2,.2,1)
+}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .face{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:22px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:1px solid var(--line);background:var(--card);box-shadow:var(--sh2)
+}
+.fc .front{background:linear-gradient(150deg,color-mix(in srgb,var(--c1) 12%,var(--card)),var(--card))}
+.fc .back{transform:rotateY(180deg);background:linear-gradient(150deg,color-mix(in srgb,var(--c2) 14%,var(--card)),var(--card))}
+.fc .big{font:700 27px/1.3 Georgia,serif;direction:ltr;color:var(--ink)}
+.fc .big.sm{font-size:19px;font-weight:400;line-height:1.55}
+.fc .tr{font-size:23px;font-weight:700;color:var(--c1);line-height:1.5}
+.fc .tap{position:absolute;bottom:12px;font-size:11.5px;color:var(--mut);letter-spacing:.3px}
+.fc .fl{position:absolute;top:12px;font-size:10px;letter-spacing:2px;color:var(--mut);opacity:.8}
+
+/* ---------- questions ---------- */
+.divlab{margin:26px 0 4px;display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;letter-spacing:.4px}
+.divlab::before,.divlab::after{content:"";height:1px;flex:1;background:var(--line)}
+.qlead{direction:ltr;text-align:left;font:13px/1.6 Georgia,serif;color:var(--mut);margin:0 0 10px;padding-inline-start:11px}
+.qsec{margin:16px 0 6px;display:flex;align-items:center;gap:8px}
+.qsec h3{margin:0;font:700 15px/1.3 inherit;font-family:inherit;color:var(--ink);position:relative;padding-inline-start:11px}
+.qsec h3::before{content:"";position:absolute;inset-inline-start:0;top:2px;bottom:2px;width:3px;border-radius:2px;background:var(--c1)}
+.qsec .mk{direction:ltr;display:inline-block;font-family:"Segoe UI",sans-serif;margin-inline-end:5px;color:var(--c1)}
+.qsec .tag{font-size:11px;color:#fff;background:var(--c1);border-radius:8px;padding:3px 8px}
+.q{margin:11px 0 13px}
+.qt{font-weight:600;font-size:15px;margin-bottom:8px;line-height:1.65;direction:ltr;text-align:left}
+.qt .num{color:var(--c1);font-weight:800;margin-inline-end:5px;font-family:"Segoe UI",sans-serif}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{
+  display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;direction:ltr;
+  background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:8px 11px;
+  font:15px/1.42 Georgia,serif;color:var(--ink);cursor:pointer;transition:all .18s
+}
+.opt .l{
+  flex:none;width:21px;height:21px;border-radius:7px;display:grid;place-items:center;
+  font:700 11.5px/1 "Segoe UI",sans-serif;background:color-mix(in srgb,var(--c1) 12%,transparent);
+  color:var(--c1);margin-top:1px
+}
+.opt:active{transform:scale(.99)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.opt.ok .l{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg);color:var(--no);text-decoration:line-through;text-decoration-thickness:1px}
+.opt.no .l{background:var(--no);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin-top:7px;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:6px;animation:fade .22s ease both}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+.fb.note{color:var(--mut);font-weight:500;font-size:12.5px;line-height:1.6}
+.fb svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fi{
+  direction:ltr;text-align:center;font:15px Georgia,serif;color:var(--ink);
+  background:color-mix(in srgb,var(--c1) 7%,var(--card));border:1.5px dashed var(--line2);
+  border-radius:9px;padding:3px 8px;width:130px;max-width:48vw;outline:none;transition:all .18s
+}
+.fi:focus{border-style:solid;border-color:var(--c1)}
+.fi.ok{border:1.5px solid var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.fi.no{border:1.5px solid var(--no);background:var(--nobg);color:var(--no)}
+.fillline{direction:ltr;text-align:left;font:15.5px/2 Georgia,serif;color:var(--ink);line-height:2.4;display:inline}
+.rev{color:var(--ok);font-weight:700;background:var(--okbg);border-radius:6px;padding:1px 7px;direction:ltr;display:inline-block}
+.mdl{
+  margin-top:8px;background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);
+  border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.8;color:var(--ink);
+  animation:fade .25s ease both;direction:ltr;text-align:left
+}
+.mdl .h{display:block;font:700 11.5px/1 inherit;font-family:inherit;color:var(--ok);letter-spacing:.5px;margin-bottom:6px;direction:rtl;text-align:right}
+textarea.ess{
+  width:100%;min-height:70px;direction:auto;border-radius:12px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink);font:15px/1.7 inherit;padding:10px 12px;resize:vertical;outline:none
+}
+textarea.ess:focus{border-color:var(--c1)}
+
+/* ---------- exam paper ---------- */
+.paper{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh2);overflow:hidden}
+.paper .head{padding:18px;background:linear-gradient(140deg,color-mix(in srgb,#0f3b7a 8%,var(--card)),var(--card));border-bottom:1px solid var(--line);text-align:center}
+.paper .head .u{font-size:12.5px;color:var(--mut);line-height:1.7}
+.paper .head h2{margin:8px 0 4px;font:700 18px/1.3 inherit;font-family:inherit}
+.paper .head .code{font-size:12px;color:var(--mut);direction:ltr}
+.paper .head .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:12px;font-size:11.5px;color:var(--mut);text-align:right}
+.paper .head .grid b{color:var(--ink);font-weight:600}
+.part{padding:16px;border-bottom:1px solid var(--line)}
+.part:last-child{border-bottom:0}
+.part h3{
+  margin:0 0 2px;display:flex;align-items:center;justify-content:space-between;gap:10px
+}
+.part h3 .t{display:flex;flex-direction:column;gap:1px}
+.part h3 .t b{font:800 16px/1.35 inherit;font-family:inherit}
+.part h3 .t .lat{direction:ltr;font:600 10.5px/1.4 "Segoe UI",sans-serif;letter-spacing:1.4px;color:var(--mut);text-align:left}
+.part h3 .pts{font-size:11.5px;font-weight:600;color:var(--mut);background:var(--bg2);border-radius:8px;padding:3px 9px}
+.part .sec{margin:16px 0 6px;display:flex;flex-direction:column;gap:3px}
+.part .sec .lat{direction:ltr;text-align:left;font:700 13.5px/1.5 Georgia,serif;color:var(--c1);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.part .sec .lat::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--c1);flex:none}
+.part .sec .lat small{font:600 10.5px/1 "Segoe UI",sans-serif;color:var(--mut);background:var(--bg2);border-radius:6px;padding:3px 7px;letter-spacing:.3px}
+.part .sec .ar{font-size:11.5px;color:var(--mut);padding-inline-start:11px}
+
+
+/* ---------- guida ---------- */
+.guide{max-width:100%}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.gcard h3{margin:0 0 4px;font:800 17px/1.4 inherit;font-family:inherit;display:flex;align-items:center;gap:9px}
+.gcard h3 .n{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:var(--c1);color:#fff;
+  font:800 13px/1 "Segoe UI",sans-serif;flex:none}
+.gcard .gsub{direction:ltr;text-align:left;font:italic 14.5px/1.55 Georgia,serif;color:var(--c1);margin:1px 0 9px}
+.gcard p{margin:6px 0;font-size:14.5px;line-height:1.85}
+.gcard .lead{color:var(--mut);font-size:13.5px}
+.steps{counter-reset:st;margin:10px 0 4px;padding:0;list-style:none}
+.steps li{counter-increment:st;position:relative;padding-inline-start:34px;margin:9px 0;font-size:14.5px;line-height:1.8}
+.steps li::before{content:counter(st);position:absolute;inset-inline-start:0;top:2px;width:23px;height:23px;border-radius:8px;
+  background:var(--c1);color:#fff;font:700 12px/23px "Segoe UI",sans-serif;text-align:center}
+.ex{background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);border-radius:12px;padding:12px 13px;margin:10px 0}
+.ex .h{font:700 12px/1.5 inherit;font-family:inherit;color:var(--ok);margin-bottom:8px;display:block}
+.sbank{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 2px;margin:12px 0;box-shadow:0 2px 10px rgba(20,20,60,.04)}
+.sbank .sit{display:flex;gap:8px;align-items:flex-start;font:16.5px/1.6 Georgia,serif;direction:ltr;text-align:left;color:var(--ink)}
+.sbank .sn{flex:0 0 auto;font:700 11px/1.7 inherit;background:color-mix(in srgb,var(--c1) 14%,transparent);color:var(--c1);border-radius:8px;padding:0 7px;margin-top:3px}
+.sbank .sar{color:var(--mut);font-size:13px;line-height:1.6;margin:6px 0 10px;text-align:right;direction:rtl}
+.sbank .fhint{font-size:11.5px;color:var(--mut);margin:2px 0 4px}
+.sbank .fillline{display:block;direction:ltr;text-align:left}
+.sbank .fi{width:118px;vertical-align:middle}
+.sbank .q{border-top:1px dashed var(--line);padding-top:10px}
+.sbank .q:first-of-type{border-top:0}
+.syn{margin-top:7px;font:13px/1.6 Georgia,serif;color:var(--ink2);background:var(--soft);border-radius:9px;padding:6px 10px;display:inline-block}
+.ex .it{direction:ltr;text-align:left;font:15px/1.8 Georgia,serif;color:var(--ink)}
+.ex .ar{margin-top:7px;font-size:13px;color:var(--mut);line-height:1.8}
+.bad{background:var(--nobg);border:1px solid color-mix(in srgb,var(--no) 30%,transparent);border-radius:12px;padding:11px 13px;margin:10px 0;font-size:13.5px;line-height:1.8}
+.bad b{color:var(--no)}
+.phr{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+.phr td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.phr td:first-child{direction:ltr;text-align:left;font:14.5px/1.6 Georgia,serif;color:var(--c1);width:58%}
+.phr td:last-child{color:var(--mut);font-size:13px;text-align:right}
+
+/* ---------- mock ---------- */
+.mockbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.pill b{color:var(--ink)}
+.score{
+  position:sticky;top:60px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:14px;padding:9px 13px;margin-bottom:12px;box-shadow:var(--sh);font-size:13px
+}
+.score b{font-size:15px;color:var(--c1)}
+details.extra{margin-top:18px;border:1px solid var(--line);border-radius:var(--r2);background:color-mix(in srgb,var(--card) 60%,transparent);padding:4px 12px}
+details.extra summary{cursor:pointer;font-weight:700;font-size:14px;padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px}
+details.extra summary::-webkit-details-marker{display:none}
+details.extra summary .arw{transition:transform .2s;color:var(--c1)}
+details.extra[open] summary .arw{transform:rotate(90deg)}
+
+.foot{text-align:center;color:var(--mut);font-size:11.5px;padding:26px 0 8px;line-height:1.8}
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#111a26;color:#fff;border-radius:12px;padding:9px 16px;font-size:13px;z-index:99;
+  transition:all .25s ease;box-shadow:0 12px 30px -12px rgba(0,0,0,.6);max-width:86vw;text-align:center
+}
+[data-theme="dark"] .toast{background:#e9f0f8;color:#0b1118}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- video player (site build) ---------- */
+.vsec{margin:16px 0 2px}
+.vlab{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--mut);margin:0 4px 8px}
+.vlab .dotp{width:7px;height:7px;border-radius:50%;background:var(--c1,#2b62d9);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1,#2b62d9) 22%,transparent)}
+.vp{position:relative;background:#05080d;border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh2);border:1px solid var(--line)}
+.vp video{display:block;width:100%;max-height:min(64vh,540px);aspect-ratio:9/16;object-fit:contain;background:#000;cursor:pointer}
+.vbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:0;background:rgba(10,16,24,.62);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);transition:transform .16s,opacity .16s;z-index:2}
+.vbig svg{width:30px;height:30px;fill:#fff;margin-left:2px}
+.vbig:active{transform:translate(-50%,-50%) scale(.93)}
+.vmsg[hidden]{display:none!important}
+.vmsg{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;color:#c8d4e2;background:linear-gradient(180deg,#0a1119,#0d1621);padding:20px;font-size:13.5px;z-index:1}
+.vmsg b{color:#fff;font-size:15px;font-weight:800}
+.vseek{position:absolute;left:0;right:0;bottom:42px;width:100%;height:22px;margin:0;padding:0;-webkit-appearance:none;appearance:none;background:transparent;direction:ltr;cursor:pointer;z-index:3;transition:opacity .25s}
+.vseek::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(to right,#fff var(--p,0%),rgba(255,255,255,.3) var(--p,0%))}
+.vseek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5px;box-shadow:0 1px 5px rgba(0,0,0,.65)}
+.vseek::-moz-range-track{height:4px;border-radius:3px;background:rgba(255,255,255,.3)}
+.vseek::-moz-range-progress{height:4px;border-radius:3px;background:#fff}
+.vseek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.vctl{position:absolute;left:0;right:0;bottom:0;height:42px;display:flex;align-items:center;gap:1px;padding:0 5px;background:linear-gradient(to top,rgba(4,8,13,.94),rgba(4,8,13,.6) 65%,transparent);z-index:4;transition:opacity .25s}
+.vb{flex:none;width:38px;height:38px;display:grid;place-items:center;border:0;background:transparent;color:#fff;border-radius:10px;cursor:pointer;position:relative;padding:0}
+.vb svg{width:21px;height:21px}
+.vb span{position:absolute;font-size:9px;font-weight:800;top:15px;letter-spacing:-.3px;pointer-events:none}
+.vb:active{background:rgba(255,255,255,.15)}
+.vb.off{opacity:.5}
+.vrate{width:44px;font:800 13px/1 inherit;font-family:inherit}
+.vt{flex:1;text-align:center;color:#e8eef6;font:600 12px/1 "SF Arabic","Segoe UI",system-ui;direction:ltr;letter-spacing:.2px;white-space:nowrap;padding:0 4px;min-width:0;overflow:hidden}
+.vp.hide-ctl .vctl,.vp.hide-ctl .vseek{opacity:0;pointer-events:none}
+.vp:fullscreen,.vp:-webkit-full-screen{width:100%;height:100%;max-height:none;border-radius:0;border:0}
+.vp:fullscreen video,.vp:-webkit-full-screen video{width:100%;height:100%;max-height:none;aspect-ratio:auto}
+@media (max-width:430px){.vb{width:34px}.vb svg{width:19px}.vrate{width:40px}.vt{font-size:11px}}
+
+</style>
+<script src="audio.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+<header class="hh">
+  <div class="hh-top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5A1.5 1.5 0 0 0 20 17.5z"/><path d="M7.5 8h1M15.5 8h1"/></svg>
+      </div>
+      <div>
+        <h1 class="ar-t">نصوص إيطالي — الفرقة الأولى</h1>
+        <p>I testi · كلية الألسن · قسم اللغة الإيطالية</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="theme" aria-label="الوضع الليلي">
+      <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="tabs" id="mainTabs">
+  <button data-v="testi" class="on">النصوص</button>
+  <button data-v="esame">ورقة الامتحان</button>
+  <button data-v="mock">امتحان تجريبي</button>
+  <button data-v="guida">إزاي تجاوب</button>
+</nav>
+
+<main>
+  <section class="view on" id="v-testi">
+    <div class="chips" id="chips"></div>
+    <div id="host"></div>
+  </section>
+  <section class="view" id="v-esame"></section>
+  <section class="view" id="v-mock"></section>
+  <section class="view" id="v-guida"></section>
+</main>
+
+<div class="foot">
+  شغال على النت · الشرح بالفيديو جوه كل نص · النطق بصوت الجهاز الإيطالي<br>
+  اضغط على أي كلمة إيطالية لسماعها
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+/* ===== Dati: testi 1-3 ===== */
+const T1 = [
+{
+id:"cion", n:"١", title:"Cion Cion Blu", author:"di Pino Carpi",
+src:"Cion Cion Blu, Piemme, Milano 2002", c1:"#2b62d9", c2:"#e78a1e", tag:"Un racconto per bambini",
+s:[
+["In Cina vive un cinese vestito di blu e di arancione.","في الصين يعيش رجل صيني يلبس الأزرق والبرتقالي."],
+["I pantaloni sono blu e la giacca è arancione, le pantofole sono blu e la giacca è arancione, in tasca il fazzoletto è arancione e la pipa è blu.","البنطال أزرق والجاكيت برتقالي، والشبشب أزرق والجاكيت برتقالي، وفي الجيب المنديل برتقالي والغليون أزرق."],
+["I suoi capelli sono blu, ma la faccia è arancione.","شعره أزرق، لكن وجهه برتقالي."],
+["Cion Cion ha un cane arancione e lo chiama Blu perché quando abbaia fa blu blu blu.","عند تشون تشون كلب برتقالي، ويسميه «بلو» (أزرق) لأن نباحه يبدو كأنه يقول: بلو بلو بلو."],
+["Ha un gatto blu e lo chiama A Ran Cion.","وعنده قط أزرق يسميه «آ ران تشون»."],
+["Quando miagola, il gatto fa miao miao miao e quando fa le fusa, fa ran ran ran.","عندما يموء القط يقول: مياو مياو مياو، وعندما يخرخر يقول: ران ران ران."],
+["Poi Cion Cion ha un pesciolino nella vaschetta.","ثم إن عند تشون تشون سمكة صغيرة في حوض صغير."],
+["Non è un pesciolino rosso, ma è blu.","ليست سمكة حمراء، بل هي زرقاء."],
+["Lo ha chiamato Blu, perché quando ha fame, il pesciolino fa blu blu blu con le bollicine.","سمّاها «بلو» لأنها عندما تجوع تُخرج فقاعات وتقول: بلو بلو بلو."],
+["Quando chiama il cane, però, arriva anche il pesciolino che salta fuori dalla vaschetta.","لكن عندما ينادي الكلب، تأتي أيضًا السمكة الصغيرة وتقفز خارج الحوض."],
+["Così lo chiama Bluino perché è piccolino.","فيسميها «بلوينو» أي الأزرق الصغير، لأنها صغيرة جدًا."],
+["Cion Cion è un bravissimo contadino e sta sempre in mezzo ai campi, anche di notte perché lì dove sta Cion Cion fa sempre caldo.","تشون تشون فلاح بارع جدًا، ويبقى دائمًا وسط الحقول، حتى في الليل، لأن المكان الذي يقف فيه دافئ دائمًا."],
+["E poi Cion Cion è povero e non ha casa.","ثم إن تشون تشون فقير وليس له بيت."],
+["Vive sotto un ombrellone blu e arancione.","يعيش تحت مظلة كبيرة زرقاء وبرتقالية."],
+["Sotto l’ombrellone c’è un letto con le coperte blu e le lenzuola arancioni, ma il cuscino è blu.","تحت المظلة سرير بأغطية زرقاء وملاءات برتقالية، لكن الوسادة زرقاء."],
+["C’è un fornello blu che fa un fuoco arancione.","وهناك موقد أزرق يُشعل نارًا برتقالية."],
+["Cion Cion nei campi coltiva alberi di aranci.","يزرع تشون تشون في الحقول أشجار البرتقال."],
+["La terra dove crescono gli alberi è arancione e i tronchi degli alberi sembrano blu.","الأرض التي تنمو فيها الأشجار برتقالية، وجذوع الأشجار تبدو زرقاء."],
+["Cion Cion mangia sempre arance.","يأكل تشون تشون البرتقال دائمًا."],
+["La mattina prepara una tazza di aranciata e ci inzuppa le bucce delle arance.","في الصباح يُعدّ كوبًا من عصير البرتقال ويغمس فيه قشور البرتقال."],
+["A mezzogiorno prepara gli spaghetti di bucce di arance condite con il succo di arancia e una insalata con foglie di arancio.","في الظهر يُعدّ سباغيتي من قشور البرتقال المتبّلة بعصير البرتقال، وسلطة بأوراق شجر البرتقال."],
+["Per frutta mangia una banana.","ويتناول موزة كفاكهة."],
+["Alla sera mangia una minestrina calda di arancia e, al posto della pastina, ci mette i semi di arancia.","وفي المساء يأكل شوربة برتقال ساخنة، وبدلًا من المعكرونة الصغيرة يضع فيها بذور البرتقال."],
+["E alla fine di ogni pasto fuma la sua bella pipa blu!","وفي نهاية كل وجبة يدخّن غليونه الأزرق الجميل!"]
+],
+w:[
+["vestito","ملبوس / يرتدي"],["i pantaloni","البنطال"],["la giacca","الجاكيت"],["le pantofole","الشبشب"],
+["la tasca","الجيب"],["il fazzoletto","المنديل"],["la pipa","الغليون"],["abbaiare","ينبح"],
+["il gatto","القط"],["miagolare","يموء"],["le fusa","الخرخرة"],["la vaschetta","الحوض الصغير"],
+["le bollicine","الفقاعات"],["il contadino","الفلاح"],["il campo","الحقل"],["povero","فقير"],
+["l’ombrellone","المظلة الكبيرة"],["le coperte","الأغطية"],["le lenzuola","الملاءات"],["il cuscino","الوسادة"],
+["il fornello","الموقد"],["il fuoco","النار"],["coltivare","يزرع"],["il tronco","الجذع"],
+["l’arancia","البرتقالة"],["l’aranciata","عصير البرتقال"],["inzuppare","يغمس"],["la buccia","القشرة"],
+["condire","يتبّل"],["il succo","العصير"],["la foglia","الورقة"],["la minestrina","شوربة خفيفة"],
+["il seme","البذرة"],["fumare","يدخّن"]
+],
+q:null,
+b:{
+m:[
+{q:"Dove vive Cion Cion?",o:["In Cina","In Italia","In Francia","In Spagna"],a:0},
+{q:"Di che colore sono i pantaloni di Cion Cion?",o:["Blu","Arancioni","Verdi","Rossi"],a:0},
+{q:"Di che colore è la giacca di Cion Cion?",o:["Blu","Arancione","Nera","Bianca"],a:1},
+{q:"Di che colore è il fazzoletto nella tasca?",o:["Arancione","Blu","Bianco","Rosso"],a:0},
+{q:"Come si chiama il cane di Cion Cion?",o:["Blu","A Ran Cion","Bluino","Arancio"],a:0},
+{q:"Perché il cane si chiama Blu?",o:["Perché quando abbaia fa blu blu blu","Perché è di colore blu","Perché ama il mare","Perché è molto grande"],a:0},
+{q:"Come si chiama il gatto di Cion Cion?",o:["A Ran Cion","Blu","Bluino","Miao"],a:0},
+{q:"Che cosa fa il gatto quando fa le fusa?",o:["Fa ran ran ran","Fa blu blu blu","Fa miao miao miao","Fa bau bau"],a:0},
+{q:"Perché il pesciolino si chiama Bluino?",o:["Perché è piccolino","Perché è rosso","Perché salta","Perché è un cane"],a:0},
+{q:"Dove vive Cion Cion?",o:["Sotto un ombrellone blu e arancione","In una casa grande","In una grotta","In un albergo"],a:0},
+{q:"Che cosa coltiva Cion Cion nei campi?",o:["Alberi di aranci","Riso","Grano","Fiori"],a:0},
+{q:"Che cosa prepara Cion Cion la mattina?",o:["Una tazza di aranciata","Un caffè","Un tè","Un bicchiere di latte"],a:0},
+{q:"Che cosa mangia Cion Cion per frutta?",o:["Una banana","Una mela","Una pera","Un’arancia"],a:0},
+{q:"Che cosa fa Cion Cion alla fine di ogni pasto?",o:["Fuma la sua pipa blu","Dorme","Legge il giornale","Canta"],a:0},
+{q:"Di che colore è la terra dove crescono gli alberi?",o:["Arancione","Blu","Marrone","Verde"],a:0},
+{q:"Che cosa mette Cion Cion nella minestrina al posto della pastina?",o:["I semi di arancia","Il pane","Il riso","Le foglie"],a:0},
+{q:"Che cosa c’è sotto l’ombrellone di Cion Cion?",o:["Un letto con le coperte blu","Un tavolo di legno","Una sedia arancione","Un tappeto"],a:0},
+{q:"Di che colore è il fuoco del fornello?",o:["Arancione","Blu","Giallo","Rosso"],a:0},
+{q:"Perché Cion Cion sta nei campi anche di notte?",o:["Perché lì dove sta lui fa sempre caldo","Perché ha paura del buio","Perché lavora per un padrone","Perché non ha amici"],a:0}
+],
+f:[
+{s:"In Cina vive un cinese vestito di ___ e di arancione.",a:["blu"]},
+{s:"I suoi capelli sono blu, ma la faccia è ___.",a:["arancione"]},
+{s:"Cion Cion ha un cane arancione e lo chiama ___.",a:["blu"]},
+{s:"Ha un gatto blu e lo chiama ___.",a:["a ran cion","aran cion"]},
+{s:"Cion Cion è un bravissimo ___ e sta sempre in mezzo ai campi.",a:["contadino"]},
+{s:"Cion Cion è povero e non ha ___.",a:["casa"]},
+{s:"La terra dove crescono gli alberi è ___.",a:["arancione"]},
+{s:"Alla sera mangia una minestrina calda di ___.",a:["arancia"]},
+{s:"Alla fine di ogni pasto fuma la sua bella pipa ___.",a:["blu"]},
+{s:"Sotto l’ombrellone c’è un letto con le coperte ___ e le lenzuola arancioni.",a:["blu"]},
+{s:"Il pesciolino non è rosso, ma è ___.",a:["blu"]},
+{s:"I tronchi degli alberi sembrano ___.",a:["blu"]},
+{s:"Per frutta Cion Cion mangia una ___.",a:["banana"]}
+],
+e:[
+{q:"Descrivi l’abbigliamento di Cion Cion e i suoi colori.",a:"Cion Cion è vestito di blu e di arancione: i pantaloni sono blu, la giacca è arancione, le pantofole sono blu, il fazzoletto in tasca è arancione e la pipa è blu. Anche i capelli sono blu, ma la faccia è arancione."},
+{q:"Perché gli animali di Cion Cion si chiamano così? Spiega con due esempi.",a:"Il cane si chiama Blu perché quando abbaia fa «blu blu blu». Il gatto si chiama A Ran Cion perché quando fa le fusa fa «ran ran ran». Il pesciolino si chiama Bluino perché è piccolino."},
+{q:"Com’è la casa di Cion Cion? Descrivila.",a:"Cion Cion è povero e non ha una casa: vive sotto un ombrellone blu e arancione. Sotto l’ombrellone ci sono un letto con le coperte blu e le lenzuola arancioni, un cuscino blu e un fornello blu che fa un fuoco arancione."},
+{q:"Che cosa mangia Cion Cion durante la giornata?",a:"La mattina beve una tazza di aranciata e ci inzuppa le bucce delle arance. A mezzogiorno mangia spaghetti di bucce di arance e un’insalata con foglie di arancio, e per frutta una banana. Alla sera mangia una minestrina di arancia con i semi."},
+{q:"Perché secondo te l’autore usa sempre i colori blu e arancione?",a:"Perché i due colori sono il segno di Cion Cion: tutto quello che lo riguarda è blu o arancione. Ripeterli crea un ritmo divertente e aiuta il lettore a ricordare il personaggio."},
+{q:"Ti piacerebbe vivere come Cion Cion? Perché?",a:"Risposta personale. Esempio: Sì, perché sta sempre all’aria aperta e non ha bisogno di molte cose. Oppure: No, perché è povero e non ha una casa vera, e io vorrei una camera mia."},
+{q:"Che cosa fa Cion Cion quando chiama il cane?",a:"Quando chiama il cane arriva anche il pesciolino, che salta fuori dalla vaschetta. Per questo Cion Cion lo chiama Bluino."},
+{q:"In che stagione o in che momento della giornata si svolgono le scene? Che cosa lo fa capire?",a:"Le scene si svolgono soprattutto di giorno, nei campi e intorno ai pasti. Il testo parla di mattina, mezzogiorno e sera, e dice che dove sta Cion Cion fa sempre caldo, anche di notte."}
+]}
+},
+{
+id:"bianca", n:"٢", title:"Bianca", author:"di Natalia Ginzburg",
+src:"Mai devi domandarmi, in Opere, Mondadori, Milano 1987", c1:"#6d28d9", c2:"#a855f7", tag:"Un ricordo di scuola",
+s:[
+["Nel banco davanti a me siedono due bambine: Bianca e Rosabianca.","في المقعد الذي أمامي تجلس طفلتان: بيانكا وروزابيانكا."],
+["Sono molto amiche.","هما صديقتان جدًا."],
+["Bianca è piccola; il suo viso è tondo e ha due lunghe trecce castane.","بيانكا صغيرة الحجم؛ وجهها مستدير، ولها ضفيرتان طويلتان بلون الكستناء."],
+["Quando il professore spiega, alza la mano e dice con voce nasale: «Non ho capito».","عندما يشرح المدرس ترفع يدها وتقول بصوت أنفي: «لم أفهم»."],
+["A me dà fastidio quando fa così.","وأنا ينزعجني هذا التصرف منها."],
+["Rosabianca è alta e timida.","روزابيانكا طويلة وخجولة."],
+["Porta la gonna a pieghe troppo lunga.","تلبس تنورة بكسرات طويلة أكثر من اللازم."],
+["Ha gli occhi a mandorla e il profilo come gli egiziani nelle illustrazioni del nostro libro di storia.","لها عينان لوزيتان وملامح جانبية مثل المصريين في صور كتاب التاريخ عندنا."],
+["Ha i capelli neri tagliati come un maschio.","شعرها أسود مقصوص مثل شعر الأولاد."],
+["Dopo un po’ di tempo Bianca è diventata la mia più cara amica.","وبعد فترة أصبحت بيانكا أعز صديقة لي."],
+["Finché c’è stata Rosabianca, non abbiamo potuto essere amiche perché stare in tre è faticoso: una si sente sempre meno importante.","وطالما كانت روزابيانكا موجودة لم نستطع أن نصبح صديقتين، لأن الصداقة بين ثلاثة متعبة: واحدة منهن تشعر دائمًا أنها أقل أهمية."],
+["Invece adesso stare con Bianca non è faticoso.","أما الآن فالبقاء مع بيانكا ليس متعبًا."],
+["Siamo simili.","نحن متشابهتان."],
+["Bianca sa ballare e pattinare molto bene, ma non mi dà fastidio.","بيانكا تعرف الرقص والتزلج جيدًا جدًا، لكن هذا لا يضايقني."],
+["Se provo invidia per lei, glielo dico, perché tra noi c’è sincerità.","وإذا شعرت بالغيرة منها أقول لها ذلك، لأن بيننا صراحة."],
+["Io le ho detto che non mi piace quando alza la mano e dice: «Non ho capito!».","أنا قلت لها إنني لا أحب أن ترفع يدها وتقول: «لم أفهم!»."],
+["Lei mi ha detto che quando sono sulla pista di pattinaggio e rimango aggrappata al reticolato intorno alla pista faccio ridere.","وهي قالت لي إنني عندما أكون في حلبة التزلج وأظل متعلقة بالشبك المحيط بالحلبة أُضحكها."],
+["La mia amicizia con Bianca è durata molti anni.","صداقتي مع بيانكا استمرت سنوات كثيرة."],
+["In quegli anni abbiamo passato molte ore insieme.","في تلك السنوات قضينا ساعات طويلة معًا."],
+["Ci siamo lette le nostre poesie e ci siamo confidate le nostre infelici storie d’amore.","قرأنا كل منا أشعار الأخرى، وأسررنا لبعضنا قصص حبنا التعيسة."]
+],
+w:[
+["il banco","المقعد الدراسي"],["la bambina","الطفلة"],["il viso","الوجه"],["tondo","مستدير"],
+["le trecce","الضفائر"],["castano","بلون الكستناء"],["spiegare","يشرح"],["alzare la mano","يرفع يده"],
+["la voce nasale","صوت أنفي"],["dare fastidio","يزعج / يضايق"],["timido","خجول"],["la gonna a pieghe","تنورة بكسرات"],
+["troppo lungo","طويل أكثر من اللازم"],["gli occhi a mandorla","عيون لوزية"],["il profilo","الملامح الجانبية"],
+["le illustrazioni","الصور / الرسوم"],["il maschio","الولد"],["cara","عزيزة"],
+["faticoso","متعب"],["importante","مهم"],["simile","مشابه"],["ballare","يرقص"],
+["pattinare","يتزلج"],["l’invidia","الغيرة / الحسد"],["la sincerità","الصراحة"],["la pista di pattinaggio","حلبة التزلج"],
+["aggrappata","متعلقة"],["il reticolato","الشبك"],["durare","يستمر"],["la poesia","القصيدة"],
+["confidarsi","يفضي لبعضه بالأسرار"],["infelice","تعيس"],["la storia d’amore","قصة الحب"]
+],
+q:[
+{q:"Chi sono Bianca e Rosabianca?",o:["Sono due bambine.","Sono due amiche.","Sono due bambine amiche e compagne di scuola."],a:2},
+{q:"Perché è faticoso essere amiche in tre?",o:["Perché una si sente più importante.","Perché una si sente meno importante.","Perché una non è simile alle altre."],a:1},
+{q:"Perché non è faticoso essere amica di Bianca?",o:["Perché Bianca sa fare molte cose.","Perché Bianca è sincera."],a:1},
+{q:"Quando l’autrice prova fastidio?",o:["Quando Bianca alza la mano e dice: «Non ho capito».","Quando Bianca balla e pattina meglio di lei.","Quando Bianca è seduta nel banco con Rosabianca."],a:0},
+{q:"Che aspetto ha Bianca?",o:["È piccola, timida, con le trecce.","È piccola, con il viso tondo e i capelli corti.","È piccola, con il viso tondo e le trecce."],a:2}
+],
+b:{
+m:[
+{q:"Dove siedono Bianca e Rosabianca?",o:["Nel banco davanti alla narratrice","Dietro la cattedra","In fondo all’aula","Accanto al professore"],a:0},
+{q:"Com’è il viso di Bianca?",o:["Tondo","Quadrato","Allungato","Molto scuro"],a:0},
+{q:"Che capelli ha Bianca?",o:["Due lunghe trecce castane","Capelli neri e corti","Capelli biondi e lisci","Un codino"],a:0},
+{q:"Che cosa dice Bianca quando il professore spiega?",o:["«Non ho capito»","«Ho capito tutto»","«Non mi interessa»","«Posso uscire?»"],a:0},
+{q:"Come parla Bianca?",o:["Con voce nasale","Con voce forte","Sottovoce","Con voce allegra"],a:0},
+{q:"Che effetto fa alla narratrice il gesto di Bianca?",o:["Le dà fastidio","La fa ridere","La rende felice","Non se ne accorge"],a:0},
+{q:"Com’è Rosabianca?",o:["Alta e timida","Bassa e allegra","Alta e sicura di sé","Bassa e timida"],a:0},
+{q:"Che gonna porta Rosabianca?",o:["Una gonna a pieghe troppo lunga","Una gonna corta","I pantaloni","Una gonna a fiori"],a:0},
+{q:"A chi assomiglia il profilo di Rosabianca?",o:["Agli egiziani nelle illustrazioni del libro di storia","A una attrice","Alla maestra","A Bianca"],a:0},
+{q:"Perché prima le due ragazze non potevano essere amiche?",o:["Perché stare in tre è faticoso","Perché Bianca era cattiva","Perché Rosabianca era malata","Perché il professore non voleva"],a:0},
+{q:"Perché adesso non è faticoso stare con Bianca?",o:["Perché sono simili","Perché Bianca è ricca","Perché sono in due banchi diversi","Perché non si parlano"],a:0},
+{q:"Che cosa sa fare bene Bianca?",o:["Ballare e pattinare","Cantare e disegnare","Scrivere poesie","Giocare a pallone"],a:0},
+{q:"Che cosa dice la narratrice a Bianca?",o:["Che non le piace quando alza la mano e dice «Non ho capito»","Che è più brava di lei","Che deve studiare di più","Che vuole cambiare banco"],a:0},
+{q:"Che cosa dice Bianca alla narratrice?",o:["Che sulla pista di pattinaggio fa ridere","Che è la più brava della classe","Che non vuole più essere sua amica","Che ha una bella voce"],a:0},
+{q:"Quanto è durata l’amicizia tra le due?",o:["Molti anni","Due mesi","Un anno","Pochi giorni"],a:0},
+{q:"Che cosa si sono confidate le due amiche?",o:["Le loro infelici storie d’amore","I compiti di scuola","I segreti della maestra","Le vacanze"],a:0}
+],
+f:[
+{s:"Nel banco davanti a me siedono due bambine: Bianca e ___.",a:["rosabianca"]},
+{s:"Bianca è piccola; il suo viso è ___ e ha due lunghe trecce castane.",a:["tondo"]},
+{s:"Quando il professore spiega, alza la ___ e dice: «Non ho capito».",a:["mano"]},
+{s:"Rosabianca è alta e ___.",a:["timida"]},
+{s:"Ha i capelli neri tagliati come un ___.",a:["maschio"]},
+{s:"Dopo un po’ di tempo Bianca è diventata la mia più cara ___.",a:["amica"]},
+{s:"Stare in tre è faticoso: una si sente sempre meno ___.",a:["importante"]},
+{s:"Tra noi c’è ___.",a:["sincerità"]},
+{s:"Ci siamo lette le nostre ___.",a:["poesie"]},
+{s:"Invece adesso stare con Bianca non è faticoso. Siamo ___.",a:["simili"]}
+],
+e:[
+{q:"Descrivi Bianca: com’è fisicamente e come si comporta a scuola.",a:"Bianca è piccola, ha il viso tondo e due lunghe trecce castane. Quando il professore spiega alza la mano e dice con voce nasale: «Non ho capito». Questo comportamento dà fastidio alla narratrice."},
+{q:"Confronta Bianca e Rosabianca.",a:"Bianca è piccola, con il viso tondo e le trecce castane, e parla molto in classe. Rosabianca è alta e timida, porta una gonna a pieghe troppo lunga, ha gli occhi a mandorla e i capelli neri tagliati come un maschio."},
+{q:"Perché la narratrice dice che «stare in tre è faticoso»? Sei d’accordo?",a:"Perché quando gli amici sono tre, una persona si sente sempre meno importante delle altre due. Secondo me è vero: in tre è difficile parlare allo stesso modo con tutti, e qualcuno resta fuori."},
+{q:"Perché la narratrice e Bianca sono amiche? Che cosa rende speciale la loro amicizia?",a:"Sono amiche perché sono simili e perché tra loro c’è sincerità: se la narratrice prova invidia, lo dice. Ognuna dice all’altra quello che pensa, anche le cose che fanno ridere."},
+{q:"Che cosa fa ridere Bianca della narratrice? Che cosa ci dice questo sulla loro amicizia?",a:"Bianca ride perché la narratrice, sulla pista di pattinaggio, resta aggrappata al reticolato. Questo mostra che tra loro c’è confidenza: possono ridere l’una dell’altra senza offendersi."},
+{q:"Secondo te, perché la narratrice prova fastidio quando Bianca dice «Non ho capito»?",a:"Forse perché Bianca lo dice sempre, con voce nasale, e sembra che voglia attirare l’attenzione. La narratrice è più timida e non oserebbe mai alzare la mano così."},
+{q:"Che cosa facevano insieme le due amiche in quegli anni?",a:"Passavano molte ore insieme, si leggevano le loro poesie e si confidavano le loro infelici storie d’amore."},
+{q:"Il testo è un ricordo o una storia inventata? Che cosa lo fa capire?",a:"Sembra un ricordo personale: la narratrice dice «a me», «la mia più cara amica» e racconta anni della sua vita. Parla di una scuola vera, con banchi e professore."}
+]}
+},
+{
+id:"giulio", n:"٣", title:"Diario di Giulio", author:"di Stefano Bordiglioni",
+src:"Diario di Giulio, Edizioni E.Elle, Trieste 2004", c1:"#0f766e", c2:"#14b8a6", tag:"Un diario di scuola",
+s:[
+["Caro diario,","عزيزي المفكرة،"],
+["oggi ho poco da raccontare.","اليوم عندي القليل لأحكيه."],
+["Posso dire però che mi fa ridere iniziare con “Caro diario”.","لكن يمكنني أن أقول إن بدء الكلام بـ «عزيزي المفكرة» يُضحكني."],
+["Che cosa vuole dire “caro”? Forse che sei caro di prezzo?","ما معنى «عزيز»؟ ربما معناه أنك غالي الثمن؟"],
+["Ti scrivo solo da due giorni e dunque ti conosco poco e non sei ancora caro, per me.","أنا أكتب لك منذ يومين فقط، لذلك أعرفك قليلًا، ولستَ عزيزًا عليّ بعد."],
+["La mamma dice però che tutti i diari incominciano così...","لكن ماما تقول إن كل المفكرات تبدأ هكذا..."],
+["Ieri è stato il mio compleanno e il mio migliore amico Vincenzo mi ha regalato una racchetta per giocare a ping pong.","أمس كان عيد ميلادي، وأهداني أعز أصدقائي فينتشنزو مضربًا للعب تنس الطاولة."],
+["Ha costruito lui la racchetta di legno con il traforo ed è davvero brutta, bruttissima, anzi orribile come tutte le racchette che abbiamo costruito insieme.","هو صنع المضرب بنفسه من الخشب بالمنشار، وهو قبيح حقًا، قبيح جدًا، بل بشع، مثل كل المضارب التي صنعناها معًا."],
+["Io però ho detto: «Uahuu, che meraviglia!», ma non ho detto la verità.","لكنني قلت: «واو، ما أجملها!»، ولم أقل الحقيقة."],
+["E non mi piace neanche giocare con il traforo perché facciamo fatica e polvere.","ولا يعجبني أيضًا اللعب بالمنشار، لأننا نتعب ونُثير الغبار."],
+["A lui piace, ma a me no.","هو يحبه، أما أنا فلا."],
+["Io preferisco giocare a scacchi o a pallavolo; Vincenzo però è il mio migliore amico e non gli dico che non mi piace.","أنا أفضل لعب الشطرنج أو الكرة الطائرة؛ لكن فينتشنزو أعز أصدقائي، ولا أقول له إنني لا أحبه."],
+["Ho messo la sua racchetta tra gli altri regali e poi ho tagliato una fetta di torta per lui e mi è venuto da ridere perché ho immaginato di tagliare una torta di legno, di dargli una fetta di legno e di vedere che lui se la mangiava di gusto!","وضعت مضربه بين الهدايا الأخرى، ثم قطعت له قطعة تورتة، فضحكت لأنني تخيلت أنني أقطع تورتة من خشب، وأعطيه قطعة من خشب، وأراه يأكلها بشهية!"],
+["Certe volte mi vengono delle strane idee!","أحيانًا تأتيني أفكار غريبة!"]
+],
+w:[
+["il diario","المفكرة / اليوميات"],["raccontare","يحكي"],["caro","عزيز / غالي"],["il prezzo","الثمن"],
+["incominciare","يبدأ"],["il compleanno","عيد الميلاد"],["regalare","يُهدي"],["la racchetta","المضرب"],
+["il ping pong","تنس الطاولة"],["costruire","يصنع / يبني"],["il legno","الخشب"],["il traforo","المنشار / اللعبة الخشبية"],
+["brutto","قبيح"],["orribile","بشع"],["la meraviglia","الروعة / الشيء الرائع"],["la verità","الحقيقة"],
+["la fatica","التعب"],["la polvere","الغبار"],["preferire","يفضّل"],["gli scacchi","الشطرنج"],
+["la pallavolo","الكرة الطائرة"],["il regalo","الهدية"],["la fetta","القطعة / الشريحة"],["la torta","التورتة"],
+["immaginare","يتخيل"],["di gusto","بشهية / بمتعة"],["strano","غريب"],["l’idea","الفكرة"]
+],
+q:[
+{q:"Che cosa racconta il ragazzo al suo diario?",o:["Poco.","Del regalo del suo amico Vincenzo.","Di quanto gli piace giocare con il traforo."],a:1},
+{q:"Che tipo di gioco è il traforo?",o:["Un gioco che permette di fabbricare oggetti di legno.","Un gioco che permette di fare molta fatica.","Un gioco che permette di fabbricare brutti oggetti di legno."],a:0},
+{q:"Il ragazzo e il suo amico Vincenzo",o:["hanno costruito insieme quella brutta racchetta.","hanno costruito insieme molte brutte racchette.","hanno costruito insieme un gioco di scacchi."],a:1},
+{q:"L’amico di Vincenzo",o:["è contento di giocare con il traforo.","gioca con il traforo per far piacere al suo amico.","preferisce leggere e scrivere il suo diario."],a:1},
+{q:"Perché l’amico di Vincenzo ride quando gli dà una fetta di torta?",o:["Perché pensa a quanto è brutta la racchetta.","Perché ha buttato via la racchetta.","Perché immagina di dare a Vincenzo una fetta di torta di legno."],a:2}
+],
+b:{
+m:[
+{q:"A chi scrive il ragazzo?",o:["Al suo diario","A Vincenzo","Alla mamma","Al professore"],a:0},
+{q:"Perché gli fa ridere iniziare con «Caro diario»?",o:["Perché si chiede che cosa vuol dire «caro»","Perché ha sbagliato la data","Perché non sa scrivere","Perché il diario è nuovo"],a:0},
+{q:"Che cosa pensa della parola «caro»?",o:["Che forse vuol dire «caro di prezzo»","Che è una parola difficile","Che è una parola straniera","Che è una parola volgare"],a:0},
+{q:"Da quanti giorni scrive sul diario?",o:["Due","Dieci","Un mese","Un anno"],a:0},
+{q:"Che cosa dice la mamma dei diari?",o:["Che tutti i diari incominciano così","Che i diari sono inutili","Che bisogna scrivere ogni giorno","Che i diari costano molto"],a:0},
+{q:"Che cosa ha ricevuto per il compleanno?",o:["Una racchetta per il ping pong","Un libro","Una torta","Un pallone"],a:0},
+{q:"Chi gli ha regalato la racchetta?",o:["Il suo migliore amico Vincenzo","La mamma","Il professore","Il fratello"],a:0},
+{q:"Com’è la racchetta?",o:["Brutta, anzi orribile","Bellissima","Nuova di negozio","Di plastica"],a:0},
+{q:"Che cosa ha detto all’amico quando ha ricevuto il regalo?",o:["«Uahuu, che meraviglia!»","«Non mi piace»","«Grazie, la volevo»","«Perché me la dai?»"],a:0},
+{q:"Ha detto la verità?",o:["No","Sì","Solo in parte","Non ha parlato"],a:0},
+{q:"Perché non gli piace giocare con il traforo?",o:["Perché fanno fatica e polvere","Perché costa troppo","Perché è pericoloso","Perché è noioso"],a:0},
+{q:"A che cosa preferisce giocare?",o:["A scacchi o a pallavolo","A pallone o a ping pong","A carte o a dama","A nascondino"],a:0},
+{q:"Perché non dice a Vincenzo che il gioco non gli piace?",o:["Perché Vincenzo è il suo migliore amico","Perché ha paura","Perché non gli interessa","Perché non lo vede mai"],a:0},
+{q:"Che cosa ha fatto con la racchetta?",o:["L’ha messa tra gli altri regali","L’ha buttata","L’ha data alla mamma","L’ha rotta"],a:0},
+{q:"Perché ride quando taglia la torta per Vincenzo?",o:["Perché immagina di dargli una fetta di torta di legno","Perché la torta è caduta","Perché Vincenzo ha una faccia buffa","Perché la mamma ha sbagliato la torta"],a:0},
+{q:"Come finisce il testo?",o:["Con «Certe volte mi vengono delle strane idee!»","Con un saluto a Vincenzo","Con la descrizione della torta","Con una domanda al professore"],a:0}
+],
+f:[
+{s:"Caro diario, oggi ho poco da ___.",a:["raccontare"]},
+{s:"Ti scrivo solo da due ___.",a:["giorni"]},
+{s:"Ieri è stato il mio ___.",a:["compleanno"]},
+{s:"Vincenzo mi ha regalato una ___ per giocare a ping pong.",a:["racchetta"]},
+{s:"Ha costruito lui la racchetta di ___.",a:["legno"]},
+{s:"Non mi piace neanche giocare con il ___.",a:["traforo"]},
+{s:"Io preferisco giocare a ___ o a pallavolo.",a:["scacchi"]},
+{s:"Ho tagliato una ___ di torta per lui.",a:["fetta"]},
+{s:"Certe volte mi vengono delle strane ___!",a:["idee"]},
+{s:"Che cosa vuole dire «caro»? Forse che sei caro di ___?",a:["prezzo"]}
+],
+e:[
+{q:"Perché il ragazzo dice che il regalo di Vincenzo è «orribile»?",a:"Perché la racchetta è fatta di legno con il traforo, e lui la trova brutta come tutte le racchette che hanno costruito insieme. Non è una racchetta comprata, è fatta in casa."},
+{q:"Perché non dice la verità al suo amico? Che cosa pensi di questa scelta?",a:"Non dice la verità perché Vincenzo è il suo migliore amico e non vuole farlo stare male. Secondo me è una scelta gentile, ma sarebbe meglio dire la verità con delicatezza."},
+{q:"Che cosa immagina il ragazzo mentre taglia la torta?",a:"Immagina di tagliare una torta di legno, di dare a Vincenzo una fetta di legno e di vederlo mangiarla di gusto. Per questo gli viene da ridere."},
+{q:"Descrivi il rapporto tra il ragazzo e Vincenzo.",a:"Sono migliori amici: Vincenzo gli fa un regalo fatto con le sue mani e insieme costruiscono le racchette. Il ragazzo però non gli dice tutto quello che pensa, per non ferirlo."},
+{q:"Secondo te, perché il ragazzo scrive un diario?",a:"Perché vuole raccontare la sua giornata e i suoi pensieri a qualcuno. Il diario non risponde e non giudica, quindi può scrivere anche le cose che non dice agli amici."},
+{q:"Racconta un regalo che hai ricevuto e che non ti è piaciuto: che cosa hai detto?",a:"Risposta personale. Esempio: Una volta ho ricevuto un maglione troppo grande. Ho detto «grazie», come il ragazzo del testo, ma dentro di me non ero contento."},
+{q:"Che cosa fa il ragazzo con la racchetta dopo averla ricevuta?",a:"La mette tra gli altri regali, senza usarla. Poi taglia una fetta di torta per Vincenzo e ride pensando a una fetta di legno."},
+{q:"Perché il testo si chiama «Diario di Giulio» ma il nome del ragazzo non compare nel testo?",a:"Perché il nome è nel titolo. Il testo è scritto in prima persona, come una pagina di diario, e il lettore capisce che chi scrive è Giulio."}
+]}
+}
+];
+/* ===== Dati: testi 4-6 ===== */
+const T2 = [
+{
+id:"matteo", n:"٤", title:"Parla Matteo", author:"di Anna Vivarelli",
+src:"Tre paia di occhi, Nuove Edizioni Romane, Roma 2006", c1:"#e11d48", c2:"#fb7185", tag:"Un ragazzo racconta",
+s:[
+["Giacomo è altissimo, ma non mi fa paura perché siamo amici.","جاكومو طويل جدًا، لكنه لا يخيفني لأننا صديقان."],
+["È comodo avere un amico così grosso, perché mi difende da quelli che mi danno fastidio.","من المريح أن يكون عندك صديق بهذا الحجم، لأنه يدافع عني ضد من يضايقونني."],
+["Porto l’apparecchio ai denti e molti mi prendono in giro perché quando parlo non si capisce niente.","أنا أرتدي تقويم الأسنان، وكثيرون يسخرون مني لأن أحدًا لا يفهم شيئًا عندما أتكلم."],
+["Se c’è Giacomo, nessuno però dice una parola, né in faccia né dietro le spalle.","لكن إذا كان جاكومو موجودًا لا يقول أحد كلمة، لا في وجهي ولا من خلف ظهري."],
+["Qualche volta però a Giacomo darei un pugno, anche se è amico mio.","لكن أحيانًا أود أن أضرب جاكومو بلكمة، مع أنه صديقي."],
+["Per esempio ieri l’ho invitato a casa mia, ma ho invitato anche Juri.","مثلًا أمس دعوته إلى بيتي، لكنني دعوت يوري أيضًا."],
+["Giacomo mi ha detto che lui non viene da me, se c’è anche Juri.","فقال لي جاكومو إنه لن يأتي إليّ إذا كان يوري موجودًا أيضًا."],
+["Juri è un ragazzo ucraino e mi fa ridere.","يوري فتى أوكراني ويُضحكني."],
+["Oggi Juri ha fatto gol mentre giocavamo a pallone, anche se non è per niente bravo a giocare.","اليوم سجّل يوري هدفًا ونحن نلعب الكرة، مع أنه ليس ماهرًا في اللعب على الإطلاق."],
+["Era così contento che gridava in modo strano.","كان سعيدًا جدًا حتى إنه كان يصرخ بطريقة غريبة."],
+["Io ridevo, ma Giacomo no, perché diceva che non c’era niente da ridere.","أنا كنت أضحك، أما جاكومو فلا، لأنه كان يقول إنه لا يوجد ما يُضحك."],
+["Qualche volta chiedo a Juri come si dice nella sua lingua: «La torta di pere e cioccolato è molto buona. È più buona della minestra di zucchine. L’insegnante quando ride diventa tutta rossa. Il pallone è un gioco bellissimo».","أحيانًا أسأل يوري كيف يُقال في لغته: «تورتة الكمثرى بالشوكولاتة لذيذة جدًا. هي ألذ من شوربة الكوسة. المعلمة عندما تضحك يصبح وجهها أحمر بالكامل. الكرة لعبة جميلة جدًا»."],
+["Così noi ci divertiamo.","وهكذا نستمتع نحن."]
+],
+w:[
+["altissimo","طويل جدًا"],["la paura","الخوف"],["comodo","مريح"],["grosso","ضخم / كبير الحجم"],
+["difendere","يدافع"],["dare fastidio","يزعج / يضايق"],["l’apparecchio ai denti","تقويم الأسنان"],["prendere in giro","يسخر من"],
+["non si capisce niente","لا يُفهم شيء"],["la parola","الكلمة"],["in faccia","في الوجه"],["dietro le spalle","من خلف الظهر"],
+["il pugno","اللكمة"],["invitare","يدعو"],["il ragazzo","الفتى"],["ucraino","أوكراني"],
+["il gol","الهدف"],["giocare a pallone","يلعب الكرة"],["gridare","يصرخ"],["contento","سعيد"],
+["strano","غريب"],["la lingua","اللغة"],["la pera","الكمثرى"],["il cioccolato","الشوكولاتة"],
+["la minestra di zucchine","شوربة الكوسة"],["l’insegnante","المعلم / المعلمة"],["rosso","أحمر"],["il pallone","الكرة"],
+["divertirsi","يستمتع / يتسلى"]
+],
+q:[
+{q:"Perché il bambino non ha paura di Giacomo?",o:["Perché è un suo amico.","Perché è alto.","Perché è bravo."],a:0},
+{q:"Perché alcuni bambini prendono in giro Matteo?",o:["Perché non è bravo a scuola.","Perché ha l’apparecchio ai denti e non parla bene.","Perché è amico di Juri."],a:1},
+{q:"Chi è Juri?",o:["Un calciatore straniero.","Un compagno di Giacomo.","Un ragazzo ucraino."],a:2},
+{q:"Perché Giacomo non vuole andare a casa del suo amico?",o:["Perché non vuole ridere.","Perché non gli piace giocare a pallone.","Perché c’è anche Juri."],a:2},
+{q:"Che cosa fa Giacomo quando qualcuno prende in giro il suo amico?",o:["Ride.","Lo difende.","Dice che non c’è niente da ridere."],a:1}
+],
+b:{
+m:[
+{q:"Com’è Giacomo fisicamente?",o:["Altissimo e grosso","Basso e magro","Alto e magro","Basso e grosso"],a:0},
+{q:"Perché il bambino non ha paura di Giacomo?",o:["Perché sono amici","Perché Giacomo è lontano","Perché è il più forte della classe","Perché lo dice la maestra"],a:0},
+{q:"Perché è comodo avere un amico così grosso?",o:["Perché lo difende da quelli che gli danno fastidio","Perché porta i libri","Perché gli dà i soldi","Perché gioca bene a pallone"],a:0},
+{q:"Perché molti prendono in giro il bambino?",o:["Perché porta l’apparecchio ai denti e non parla bene","Perché è piccolo","Perché non ha amici","Perché arriva tardi a scuola"],a:0},
+{q:"Che cosa fanno gli altri quando c’è Giacomo?",o:["Non dicono una parola, né in faccia né dietro le spalle","Continuano a ridere","Chiamano la maestra","Se ne vanno via"],a:0},
+{q:"Che cosa vorrebbe fare il bambino a Giacomo qualche volta?",o:["Dargli un pugno","Dargli un bacio","Prestargli i libri","Invitarlo a casa"],a:0},
+{q:"Chi ha invitato il bambino a casa sua?",o:["Giacomo e Juri","Solo Giacomo","Solo Juri","La maestra"],a:0},
+{q:"Che cosa ha risposto Giacomo all’invito?",o:["Che non viene se c’è anche Juri","Che viene volentieri","Che deve studiare","Che non gli piace la casa"],a:0},
+{q:"Di dove è Juri?",o:["Dall’Ucraina","Dall’Italia","Dalla Francia","Dall’Egitto"],a:0},
+{q:"Che cosa ha fatto Juri oggi?",o:["Ha fatto gol","Ha fatto un disegno","Ha litigato con Giacomo","Ha portato una torta"],a:0},
+{q:"Juri è bravo a giocare a pallone?",o:["No, non è per niente bravo","Sì, è il migliore","Sì, ma solo in porta","Non si sa"],a:0},
+{q:"Perché Giacomo non ride?",o:["Perché dice che non c’era niente da ridere","Perché è triste","Perché è arrabbiato con Juri","Perché non ha visto il gol"],a:0},
+{q:"Che cosa chiede il bambino a Juri?",o:["Come si dice nella sua lingua","Come si chiama suo padre","Dove abita","Che cosa mangia"],a:0},
+{q:"Che cosa succede all’insegnante quando ride?",o:["Diventa tutta rossa","Si arrabbia","Si mette a piangere","Esce dalla classe"],a:0},
+{q:"Come si sentono i tre ragazzi?",o:["Si divertono","Si annoiano","Hanno paura","Sono tristi"],a:0},
+{q:"Chi racconta la storia?",o:["Il bambino con l’apparecchio ai denti","Giacomo","Juri","La maestra"],a:0}
+],
+f:[
+{s:"Giacomo è ___, ma non mi fa paura perché siamo amici.",a:["altissimo"]},
+{s:"Porto l’___ ai denti.",a:["apparecchio"]},
+{s:"Molti mi prendono in ___ perché quando parlo non si capisce niente.",a:["giro"]},
+{s:"Se c’è Giacomo, nessuno dice una ___.",a:["parola"]},
+{s:"Qualche volta a Giacomo darei un ___.",a:["pugno"]},
+{s:"Juri è un ragazzo ___.",a:["ucraino"]},
+{s:"Oggi Juri ha fatto ___.",a:["gol"]},
+{s:"Chiedo a Juri come si dice nella sua ___.",a:["lingua"]},
+{s:"Così noi ci ___.",a:["divertiamo"]},
+{s:"Giacomo mi ha detto che lui non viene da me, se c’è anche ___.",a:["juri"]}
+],
+e:[
+{q:"Perché il bambino è contento di avere Giacomo come amico?",a:"Perché Giacomo è grosso e lo difende da quelli che gli danno fastidio. Quando Giacomo c’è, nessuno prende in giro il bambino per l’apparecchio ai denti."},
+{q:"Perché qualche volta vorrebbe dargli un pugno?",a:"Perché Giacomo non vuole andare a casa sua se c’è anche Juri. Il bambino vorrebbe stare con tutti e due gli amici, ma Giacomo non accetta Juri."},
+{q:"Descrivi Juri.",a:"Juri è un ragazzo ucraino, fa ridere il narratore ed è contento quando gioca. Ha fatto gol anche se non è bravo a giocare, e gridava in modo strano per la gioia."},
+{q:"Perché Giacomo non vuole andare a casa del bambino se c’è Juri?",a:"Forse è geloso: vuole essere l’unico amico del bambino e non gli piace che ci sia un altro ragazzo. Per questo non vuole incontrarlo a casa."},
+{q:"Che cosa fanno i tre ragazzi insieme?",a:"Giocano a pallone e si divertono. Il bambino parla con Juri e gli chiede come si dicono alcune frasi nella sua lingua."},
+{q:"Secondo te, è giusto che Giacomo si comporti così con Juri? Perché?",a:"Secondo me non è giusto, perché un amico non deve scegliere con chi puoi stare. La gelosia tra amici fa male e lascia qualcuno da parte."},
+{q:"Perché il testo si intitola «Parla Matteo»?",a:"Perché la storia è raccontata in prima persona da Matteo, il ragazzo con l’apparecchio ai denti: è lui che parla e ci racconta i suoi amici."}
+]}
+},
+{
+id:"volpe", n:"٥", title:"La volpe e il riccio", author:"di Raffaele La Capria",
+src:"Guappo e altri animali, Mondadori, Milano 2007", c1:"#b45309", c2:"#f59e0b", tag:"Un racconto di animali",
+s:[
+["Mimì, la volpe dal pelo rosso, è nascosta dietro a un cespuglio di more.","ميمي، الثعلبة ذات الفراء الأحمر، مختبئة خلف شجيرة من العليق."],
+["Ha sentito un lieve rumore sottoterra.","سمعت صوتًا خفيفًا تحت الأرض."],
+["La sua preda ha intuito il pericolo.","شعرت فريستها بالخطر."],
+["Mimì non si muove e aspetta.","ميمي لا تتحرك وتنتظر."],
+["Quando la preda si sentirà sicura, uscirà.","وعندما تشعر الفريسة بالأمان، ستخرج."],
+["Il tempo passa.","يمر الوقت."],
+["La sua preda esce: è un riccio.","تخرج فريستها: إنه قنفذ."],
+["Deve andare a nascondersi in un’altra tana, ma si guarda intorno.","عليه أن يذهب ليختبئ في جحر آخر، لكنه ينظر حوله."],
+["Sente il pericolo.","إنه يشعر بالخطر."],
+["Ecco, il riccio si è deciso, ora è all’aperto.","وها هو القنفذ قد قرّر، وهو الآن في العراء."],
+["Si muove lentamente.","يتحرك ببطء."],
+["Mimì fa un balzo per prenderlo, ma il riccio si è trasformato in una palla spinosa.","تقفز ميمي لتلتقطه، لكن القنفذ يتحول إلى كرة شائكة."],
+["La volpe grida per il dolore e si allontana con la bocca che le sanguina.","تصرخ الثعلبة من الألم وتبتعد وفمها ينزف."],
+["La volpe pensa che il riccio è uno strano animale e che deve essere buono da mangiare, visto che si difende così!","تظن الثعلبة أن القنفذ حيوان غريب، ولا بد أنه لذيذ الأكل، ما دام يدافع عن نفسه هكذا!"],
+["Allora la volpe cerca un altro modo per prendere il riccio e mangiarlo, ma ogni volta il riccio diventa una palla spinosa.","فتبحث الثعلبة عن طريقة أخرى للإمساك بالقنفذ وأكله، لكن في كل مرة يتحول القنفذ إلى كرة شائكة."],
+["La volpe inventa tantissimi modi per mangiare il riccio, ma senza mai nessun risultato.","تخترع الثعلبة طرقًا كثيرة جدًا لأكل القنفذ، لكن دون أي نتيجة."],
+["La volpe decide che è inutile mangiare quello stupido animale: la volpe, infatti, sa fare molte cose, il riccio invece ne sa fare solo una!","تقرر الثعلبة أنه لا فائدة من أكل ذلك الحيوان الغبي: فالثعلبة تعرف أن تفعل أشياء كثيرة، أما القنفذ فيعرف أن يفعل شيئًا واحدًا فقط!"]
+],
+w:[
+["la volpe","الثعلبة"],["il pelo","الفراء"],["rosso","أحمر"],["nascosto","مختبئ"],
+["il cespuglio","الشجيرة"],["le more","العليق / التوت الأسود"],["lieve","خفيف"],["il rumore","الصوت"],
+["sottoterra","تحت الأرض"],["la preda","الفريسة"],["intuire","يستشعر / يدرك"],["il pericolo","الخطر"],
+["muoversi","يتحرك"],["sicuro","آمن"],["la tana","الجحر / العرين"],["guardarsi intorno","ينظر حوله"],
+["decidersi","يقرر"],["all’aperto","في العراء"],["lentamente","ببطء"],["il balzo","القفزة"],
+["trasformarsi","يتحول"],["la palla","الكرة"],["spinoso","شائك"],["gridare","يصرخ"],
+["il dolore","الألم"],["allontanarsi","يبتعد"],["la bocca","الفم"],["sanguinare","ينزف"],
+["buono da mangiare","لذيذ الأكل"],["difendersi","يدافع عن نفسه"],["il modo","الطريقة"],["inventare","يخترع"],
+["il risultato","النتيجة"],["inutile","بلا فائدة"],["stupido","غبي"],["solo una","واحدة فقط"]
+],
+q:[
+{q:"Dov’è nascosta la volpe?",o:["Dietro un cespuglio di more.","Dietro la tana della sua preda.","Dietro al pelo rosso."],a:0},
+{q:"Chi è la sua preda?",o:["Una volpe dal pelo rosso.","Un riccio.","Una palla."],a:1},
+{q:"Perché la volpe grida?",o:["Per spaventare il riccio.","Perché ha fame.","Per il dolore."],a:2},
+{q:"Come si è ferita la volpe?",o:["Saltando nel cespuglio.","Saltando sulle spine del riccio.","Cadendo nella tana del riccio."],a:1},
+{q:"Che cosa decide la volpe?",o:["Che deve catturare il riccio.","Che è inutile cacciare il riccio.","Che il riccio non è buono da mangiare."],a:1}
+],
+b:{
+m:[
+{q:"Come si chiama la volpe?",o:["Mimì","Sofia","Bianca","Martina"],a:0},
+{q:"Di che colore è il pelo della volpe?",o:["Rosso","Nero","Grigio","Bianco"],a:0},
+{q:"Dove si nasconde la volpe?",o:["Dietro un cespuglio di more","Dentro una tana","Sopra un albero","Vicino a un fiume"],a:0},
+{q:"Che cosa ha sentito la volpe?",o:["Un lieve rumore sottoterra","Un urlo","Un canto","Un tuono"],a:0},
+{q:"Che cosa fa la preda quando intuisce il pericolo?",o:["Resta nascosta e aspetta","Scappa subito","Attacca la volpe","Chiama altri animali"],a:0},
+{q:"Che animale è la preda?",o:["Un riccio","Un coniglio","Un topo","Una lucertola"],a:0},
+{q:"Perché il riccio esce dalla tana?",o:["Deve andare a nascondersi in un’altra tana","Ha fame","Vuole giocare","Cerca la volpe"],a:0},
+{q:"Come si difende il riccio?",o:["Diventa una palla spinosa","Corre veloce","Si nasconde sotto terra","Morde la volpe"],a:0},
+{q:"Che cosa fa Mimì per prendere il riccio?",o:["Fa un balzo","Lo chiama","Gli offre del cibo","Aspetta che dorma"],a:0},
+{q:"Che cosa succede alla bocca della volpe?",o:["Sanguina","Ride","Si chiude","Diventa rossa di vergogna"],a:0},
+{q:"Perché la volpe pensa che il riccio sia buono da mangiare?",o:["Perché si difende bene","Perché è grasso","Perché è lento","Perché lo dice un altro animale"],a:0},
+{q:"Quanti modi inventa la volpe per mangiare il riccio?",o:["Tantissimi","Due","Tre","Nessuno"],a:0},
+{q:"Che risultato ottiene la volpe?",o:["Nessun risultato","Un piccolo risultato","Prende il riccio","Mangia il riccio"],a:0},
+{q:"Che cosa decide la volpe alla fine?",o:["Che è inutile cacciare il riccio","Che deve aspettare l’inverno","Che deve chiedere aiuto","Che il riccio è troppo grande"],a:0},
+{q:"Secondo la volpe, quante cose sa fare il riccio?",o:["Solo una","Due","Molte","Nessuna"],a:0},
+{q:"Dove si svolge la storia?",o:["In campagna, vicino a un cespuglio","In città","In montagna","Al mare"],a:0}
+],
+f:[
+{s:"Mimì, la volpe dal pelo ___, è nascosta dietro a un cespuglio di more.",a:["rosso"]},
+{s:"Ha sentito un lieve ___ sottoterra.",a:["rumore"]},
+{s:"La sua preda ha intuito il ___.",a:["pericolo"]},
+{s:"La sua preda esce: è un ___.",a:["riccio"]},
+{s:"Il riccio si è trasformato in una palla ___.",a:["spinosa"]},
+{s:"La volpe grida per il ___.",a:["dolore"]},
+{s:"La volpe cerca un altro ___ per prendere il riccio.",a:["modo"]},
+{s:"La volpe inventa ___ modi per mangiare il riccio.",a:["tantissimi"]},
+{s:"La volpe decide che è ___ mangiare quello stupido animale.",a:["inutile"]},
+{s:"Il tempo ___.",a:["passa"]},
+{s:"Il riccio si muove ___.",a:["lentamente"]},
+{s:"La volpe pensa che il riccio deve essere ___ da mangiare.",a:["buono"]}
+],
+e:[
+{q:"Racconta come la volpe cerca di prendere il riccio.",a:"La volpe aspetta nascosta dietro un cespuglio di more. Quando il riccio esce, fa un balzo per prenderlo, ma il riccio diventa una palla spinosa e la volpe si ferisce la bocca."},
+{q:"Perché il riccio riesce a salvarsi?",a:"Perché ha una difesa semplice e perfetta: quando sente il pericolo si chiude in una palla piena di spine. La volpe non può morderlo senza farsi male."},
+{q:"Che cosa pensa la volpe del riccio?",a:"Pensa che sia uno strano animale, ma anche buono da mangiare, perché si difende così bene. Alla fine pensa che sia stupido, perché sa fare una cosa sola."},
+{q:"Che cosa vuol dire la frase finale «il riccio ne sa fare solo una»?",a:"Vuol dire che il riccio non è intelligente come la volpe, ma sa fare una cosa sola e la sa fare bene: difendersi. Una sola cosa fatta bene basta per salvarsi."},
+{q:"Secondo te, chi è più intelligente tra la volpe e il riccio?",a:"Risposta personale. Esempio: La volpe è più furba, ma il riccio è più intelligente in pratica, perché con una sola mossa vince sempre."},
+{q:"Descrivi l’ambiente in cui si svolge la storia.",a:"La storia si svolge in campagna, vicino a un cespuglio di more e a delle tane sottoterra. C’è silenzio: la volpe aspetta senza muoversi e sente un lieve rumore sotto la terra."},
+{q:"Perché il testo si intitola «La volpe e il riccio»?",a:"Perché racconta l’incontro tra due animali diversi: la volpe, che sa fare molte cose, e il riccio, che ne sa fare una sola ma gli basta per salvarsi."}
+]}
+},
+{
+id:"rana", n:"٦", title:"La rana scoppiata e il bue", author:"favola", 
+src:"Testo di classe — Testi Primo Anno", c1:"#166534", c2:"#4ade80", tag:"Una favola con morale",
+s:[
+["C’era una volta una piccola rana che viveva in un prato.","كان يا ما كان، ضفدعة صغيرة تعيش في مرج."],
+["Un giorno, la rana vede un grande bue pascolare nell’erba.","في يوم من الأيام رأت الضفدعة ثورًا كبيرًا يرعى في العشب."],
+["La rana rimane stupita e invidia la grandezza del bue.","فوجئت الضفدعة وحسدت الثور على حجمه الكبير."],
+["Così, decide di imitarlo.","فقررت أن تقلّده."],
+["La rana inizia a gonfiarsi con tutte le sue forze, cercando di diventare più grande del bue.","بدأت الضفدعة تنفخ نفسها بكل قوتها، محاولة أن تصبح أكبر من الثور."],
+["Chiede ai suoi figli se è più grande del bue, ma loro rispondono di no.","سألت أطفالها إن كانت أكبر من الثور، فأجابوا بالنفي."],
+["La rana non si arrende e decide di gonfiarsi ancora di più, chiedendo di nuovo ai suoi figli se è più grande del bue.","لم تستسلم الضفدعة، وقررت أن تنفخ نفسها أكثر، وسألت أطفالها مرة أخرى إن كانت أكبر من الثور."],
+["Ma ancora una volta, i suoi figli rispondono che il bue è molto più grande.","لكن أطفالها أجابوا مرة أخرى أن الثور أكبر بكثير."],
+["La rana, arrabbiata per la sconfitta, decide di gonfiarsi ancora di più, ignorando i consigli dei suoi figli.","فغضبت الضفدعة من الهزيمة، وقررت أن تنفخ نفسها أكثر، متجاهلة نصيحة أطفالها."],
+["Ma alla fine, la pelle della rana si gonfia troppo e scoppia.","لكن في النهاية انتفخ جلد الضفدعة أكثر من اللازم فانفجر."],
+["La rana muore sul posto, incapace di sopportare la pressione.","وماتت الضفدعة في مكانها، عاجزة عن تحمّل الضغط."]
+],
+w:[
+["la rana","الضفدعة"],["il bue","الثور"],["il prato","المرج"],["pascolare","يرعى"],
+["l’erba","العشب"],["stupito","مندهش"],["invidare","يحسد"],["la grandezza","الحجم الكبير"],
+["imitare","يقلّد"],["gonfiarsi","ينتفخ / ينفخ نفسه"],["la forza","القوة"],["il figlio","الابن"],
+["rispondere","يجيب"],["arrendersi","يستسلم"],["la sconfitta","الهزيمة"],["arrabbiato","غاضب"],
+["ignorare","يتجاهل"],["il consiglio","النصيحة"],["la pelle","الجلد"],["scoppiare","ينفجر"],
+["morire","يموت"],["sul posto","في مكانه"],["incapace","عاجز"],["sopportare","يتحمل"],
+["la pressione","الضغط"]
+],
+q:null,
+b:{
+m:[
+{q:"Dove vive la rana?",o:["In un prato","In uno stagno","Nel bosco","In un fiume"],a:0},
+{q:"Che animale vede la rana?",o:["Un bue","Un cavallo","Una capra","Un asino"],a:0},
+{q:"Che cosa fa il bue?",o:["Pascola nell’erba","Dorme","Corre","Beve al fiume"],a:0},
+{q:"Che cosa prova la rana vedendo il bue?",o:["Invidia","Paura","Noia","Tenerezza"],a:0},
+{q:"Che cosa decide di fare la rana?",o:["Imitare il bue","Scappare","Chiamare altri animali","Nascondersi"],a:0},
+{q:"Come cerca di diventare più grande?",o:["Gonfiandosi","Mangiando molto","Saltando","Correndo"],a:0},
+{q:"A chi chiede se è più grande del bue?",o:["Ai suoi figli","Al bue","Ai contadini","Al vento"],a:0},
+{q:"Che cosa rispondono i figli la prima volta?",o:["Che non è più grande","Che è più grande","Che è uguale","Che non lo sanno"],a:0},
+{q:"Che cosa fa la rana dopo la prima risposta?",o:["Si gonfia ancora di più","Si ferma","Chiede scusa","Va via"],a:0},
+{q:"Che cosa rispondono i figli la seconda volta?",o:["Che il bue è molto più grande","Che la rana è più grande","Che sono uguali","Che il bue è piccolo"],a:0},
+{q:"Perché la rana continua a gonfiarsi?",o:["Perché è arrabbiata per la sconfitta","Perché ha fame","Perché vuole giocare","Perché ha freddo"],a:0},
+{q:"Che cosa ignora la rana?",o:["I consigli dei suoi figli","Il bue","Il prato","La fame"],a:0},
+{q:"Che cosa succede alla pelle della rana?",o:["Si gonfia troppo e scoppia","Diventa dura","Cambia colore","Si asciuga"],a:0},
+{q:"Che cosa succede alla rana alla fine?",o:["Muore sul posto","Diventa grande come il bue","Scappa nel bosco","Diventa amica del bue"],a:0},
+{q:"Perché la rana muore?",o:["Perché non riesce a sopportare la pressione","Perché il bue la calpesta","Perché non trova da mangiare","Perché ha freddo"],a:0},
+{q:"Qual è l’insegnamento della favola?",o:["Non bisogna voler essere ciò che non siamo","Bisogna mangiare molto","I figli hanno sempre ragione","Il bue è più forte di tutti"],a:0}
+],
+f:[
+{s:"C’era una volta una piccola rana che viveva in un ___.",a:["prato"]},
+{s:"Un giorno, la rana vede un grande ___ pascolare nell’erba.",a:["bue"]},
+{s:"La rana rimane stupita e ___ la grandezza del bue.",a:["invidia"]},
+{s:"Così, decide di ___.",a:["imitarlo","imitare il bue"]},
+{s:"La rana inizia a ___ con tutte le sue forze.",a:["gonfiarsi"]},
+{s:"Chiede ai suoi ___ se è più grande del bue.",a:["figli"]},
+{s:"La rana non si ___.",a:["arrende"]},
+{s:"La pelle della rana si gonfia troppo e ___.",a:["scoppia"]},
+{s:"La rana muore sul posto, incapace di sopportare la ___.",a:["pressione"]},
+{s:"La rana, arrabbiata per la ___, decide di gonfiarsi ancora di più.",a:["sconfitta"]}
+],
+e:[
+{q:"Perché la rana vuole diventare grande come il bue?",a:"Perché invidia la grandezza del bue. Non accetta di essere piccola e pensa che diventare grande la renda migliore."},
+{q:"Che cosa fanno i figli della rana?",a:"I figli rispondono sempre la verità: dicono che la rana non è più grande del bue e che il bue è molto più grande. Però la rana non li ascolta."},
+{q:"Perché la rana non ascolta i consigli?",a:"Perché è troppo arrabbiata e orgogliosa. Vuole vincere a tutti i costi e non accetta la verità che i figli le dicono."},
+{q:"Qual è la morale della favola?",a:"Non bisogna voler essere ciò che non siamo. Chi si gonfia troppo per sembrare più grande rischia di farsi male."},
+{q:"Come finisce la storia? Racconta la scena finale.",a:"La rana si gonfia ancora di più, ignorando i consigli dei figli. Alla fine la sua pelle si gonfia troppo e scoppia: la rana muore sul posto, incapace di sopportare la pressione."},
+{q:"Che cosa avrebbe dovuto fare la rana per essere felice?",a:"Avrebbe dovuto accettarsi com’era e ascoltare i suoi figli. Ogni animale ha le sue qualità: la rana sa nuotare e saltare, cose che il bue non sa fare."},
+{q:"Questa storia è una favola o un racconto realistico? Perché?",a:"È una favola, perché gli animali parlano e rappresentano gli esseri umani, e alla fine c’è una morale. Inizia con «C’era una volta», come tutte le favole."}
+]}
+}
+];
+/* ===== Dati: testi 7-9 ===== */
+const T3 = [
+{
+id:"distratto", n:"٧", title:"La passeggiata di un distratto", author:"di Gianni Rodari",
+src:"Testi Primo Anno — Dott.ssa Nermin Shawky", c1:"#0369a1", c2:"#38bdf8", tag:"Un racconto buffo",
+s:[
+["“Mamma, vado a fare una passeggiata”.","«ماما، أنا ذاهب في نزهة»."],
+["“Va’ pure, Giovanni, ma sta’ attento quando attraversi la strada”.","«اذهب يا جيوفاني، لكن كن حذرًا عندما تعبر الطريق»."],
+["“Va bene, mamma. Ciao, mamma”.","«حسنًا يا ماما. سلام يا ماما»."],
+["“Sei sempre tanto distratto”.","«أنت دائمًا شارد الذهن جدًا»."],
+["“Sì mamma. Ciao, mamma”.","«نعم يا ماما. سلام يا ماما»."],
+["Giovannino esce allegramente e per il primo tratto di strada fa bene attenzione.","يخرج جيوفانينو مسرورًا، وفي أول جزء من الطريق ينتبه جيدًا."],
+["Ogni tanto si ferma e si tocca.","كل فترة يتوقف ويلمس نفسه."],
+["“Ci sono tutto? Sì”. E ride da solo.","«هل أنا كامل؟ نعم». ويضحك وحده."],
+["È così contento di stare attento che si mette a saltellare come un passero, ma poi s’incanta a guardare le vetrine, le macchine, le nuvole, e per forza cominciano i guai.","إنه سعيد جدًا بانتباهه حتى يبدأ يقفز مثل العصفور، لكنه بعد ذلك يقف مبهورًا ينظر إلى واجهات المحلات والسيارات والسحاب، ولا بد أن تبدأ المشاكل."],
+["Un signore, molto gentilmente, lo rimprovera:","رجل، بلطف شديد، يعاتبه:"],
+["“Ma che distratto, sei. Vedi? Hai già perso una mano”.","«يا لك من شارد الذهن! أترى؟ لقد فقدت يدًا بالفعل»."],
+["“Uh, è proprio vero. Ma che distratto, sono”.","«أوه، هذا صحيح تمامًا. يا لي من شارد ذهن!»."],
+["Si mette a cercare la mano e invece trova un barattolo vuoto.","يبدأ يبحث عن يده، فيجد بدلًا منها برطمانًا فارغًا."],
+["Sarà proprio vuoto?","هل هو فارغ فعلًا؟"],
+["Vediamo.","لنرَ."],
+["E cosa c’era dentro prima che fosse vuoto?","وماذا كان داخله قبل أن يصبح فارغًا؟"],
+["Non sarà mica stato sempre vuoto fin dal primo giorno...","لا يمكن أن يكون فارغًا منذ اليوم الأول..."],
+["Giovanni si dimentica di cercare la mano, poi si dimentica anche del barattolo, perché ha visto un cane zoppo, ed ecco per raggiungere il cane zoppo prima che volti l’angolo perde tutto un braccio.","ينسى جيوفاني أنه يبحث عن يده، ثم ينسى البرطمان أيضًا، لأنه رأى كلبًا أعرج، وها هو، لكي يلحق بالكلب الأعرج قبل أن يستدير عند الزاوية، يفقد ذراعه كلها."],
+["Ma non se ne accorge nemmeno, e continua a correre.","لكنه لا يلاحظ ذلك أصلًا، ويستمر في الجري."],
+["Una buona donna lo chiama: “Giovanni, Giovanni, il tuo braccio!”","امرأة طيبة تناديه: «جيوفاني، جيوفاني، ذراعك!»"],
+["Macché, non sente.","ولا شيء، إنه لا يسمع."],
+["“Pazienza,” dice la donna. “Glielo porterò alla sua mamma”.","«لا بأس»، تقول المرأة، «سأوصله إلى ماما»."],
+["E va a casa della mamma di Giovanni.","وتذهب إلى بيت ماما جيوفاني."],
+["“Signora, ho qui il braccio del suo figliolo”.","«يا سيدتي، عندي هنا ذراع ابنك»."],
+["“Oh, quel distratto. Io non so più cosa fare e cosa dire”.","«آه، هذا الشارد! لم أعد أعرف ماذا أفعل ولا ماذا أقول»."],
+["“Eh, si sa, i bambini sono tutti così”.","«آه، معلوم، كل الأطفال هكذا»."],
+["Dopo un po’ arriva un’altra brava donna.","وبعد قليل تصل امرأة طيبة أخرى."],
+["“Signora, ho trovato un piede. Non sarà mica del suo Giovanni?”.","«يا سيدتي، وجدت قدمًا. أليست قدم جيوفاني ابنك؟»."],
+["“Ma sì che è suo, lo riconosco dalla scarpa col buco. Oh, che figlio distratto mi è toccato. Non so più cosa fare e cosa dire”.","«بلى، إنها له، أعرفها من الحذاء المثقوب. آه، أي ابن شارد الذهن كان من نصيبي! لم أعد أعرف ماذا أفعل ولا ماذا أقول»."],
+["“Eh, si sa, i bambini sono tutti così”.","«آه، معلوم، كل الأطفال هكذا»."],
+["Dopo un altro po’ arriva una vecchietta, poi il garzone del fornaio, poi un tranviere, e perfino una maestra in pensione, e tutti portano qualche pezzetto di Giovanni: una gamba, un orecchio, il naso.","وبعد قليل تصل عجوز صغيرة، ثم عامل المخبز، ثم سائق الترام، وحتى معلمة متقاعدة، والجميع يحملون قطعة صغيرة من جيوفاني: ساقًا، وأذنًا، وأنفًا."],
+["“Ma ci può essere un ragazzo più distratto del mio?”.","«هل يمكن أن يوجد فتى أكثر شرودًا من ابني؟»."],
+["“Eh, signora, i bambini sono tutti così”.","«آه يا سيدتي، كل الأطفال هكذا»."],
+["Finalmente arriva Giovanni, saltellando su una gamba sola, senza più orecchie né braccia, ma allegro come sempre, allegro come un passero, e la sua mamma scuote la testa, lo rimetto a posto e gli dà un bacio.","وأخيرًا يصل جيوفاني، وهو يقفز على ساق واحدة، بلا أذنين ولا ذراعين، لكنه مسرور كما هو دائمًا، مسرور كالعصفور، وأمه تهز رأسها، وتعيد تركيب أجزائه، وتقبّله."],
+["“Manca niente, mamma? Sono stato bravo, mamma?”.","«هل ينقص شيء يا ماما؟ هل كنت شاطرًا يا ماما؟»."],
+["“Sì, Giovanni, sei stato proprio bravo”.","«نعم يا جيوفاني، لقد كنت شاطرًا حقًا»."]
+],
+w:[
+["la passeggiata","النزهة / المشي"],["attraversare la strada","يعبر الطريق"],["distratto","شارد الذهن"],["allegramente","بمرح"],
+["il tratto di strada","جزء من الطريق"],["fare attenzione","ينتبه"],["toccarsi","يلمس نفسه"],["saltellare","يقفز"],
+["il passero","العصفور"],["incantarsi","يقف مبهورًا"],["la vetrina","واجهة المحل"],["la nuvola","السحابة"],
+["i guai","المشاكل"],["il signore","الرجل / السيد"],["rimproverare","يعاتب / يوبّخ"],["perdere","يفقد"],
+["il barattolo","البرطمان"],["vuoto","فارغ"],["dimenticarsi","ينسى"],["zoppo","أعرج"],
+["l’angolo","الزاوية"],["il braccio","الذراع"],["accorgersi","يلاحظ"],["correre","يجري"],
+["la donna","المرأة"],["il figliolo","الابن"],["il piede","القدم"],["riconoscere","يتعرف على"],
+["la scarpa col buco","الحذاء المثقوب"],["toccare in sorte","يقع من نصيب"],["la vecchietta","العجوز الصغيرة"],
+["il garzone del fornaio","عامل المخبز"],["il tranviere","سائق الترام"],["in pensione","متقاعد"],
+["il pezzetto","القطعة الصغيرة"],["l’orecchio","الأذن"],["il naso","الأنف"],["scuotere la testa","يهز رأسه"],
+["rimettere a posto","يعيد إلى مكانه"],["il bacio","القبلة"],["mancare","ينقص"],["bravo","شاطر"]
+],
+q:null,
+b:{
+m:[
+{q:"Che cosa chiede Giovanni alla mamma?",o:["Di andare a fare una passeggiata","Di giocare a pallone","Di mangiare","Di comprare un barattolo"],a:0},
+{q:"Che cosa gli dice la mamma?",o:["Di stare attento quando attraversa la strada","Di tornare presto","Di portare il cane","Di non parlare con nessuno"],a:0},
+{q:"Che cosa dice la mamma di Giovanni?",o:["Che è sempre tanto distratto","Che è molto bravo a scuola","Che è troppo piccolo","Che è sempre stanco"],a:0},
+{q:"Come esce Giovanni di casa?",o:["Allegramente","Con paura","Piangendo","Di nascosto"],a:0},
+{q:"Che cosa fa ogni tanto per strada?",o:["Si ferma e si tocca","Si siede","Chiama la mamma","Guarda il telefono"],a:0},
+{q:"Perché si mette a saltellare?",o:["Perché è contento di stare attento","Perché ha paura","Perché vuole giocare","Perché ha fame"],a:0},
+{q:"Che cosa lo distrae?",o:["Le vetrine, le macchine e le nuvole","Il rumore della pioggia","Un cane che abbaia","La voce della mamma"],a:0},
+{q:"Che cosa gli dice il signore?",o:["Che ha già perso una mano","Che ha perso il cappello","Che deve tornare a casa","Che è in ritardo"],a:0},
+{q:"Che cosa trova invece della mano?",o:["Un barattolo vuoto","Un guanto","Una moneta","Un sasso"],a:0},
+{q:"Perché perde un braccio?",o:["Perché corre per raggiungere un cane zoppo","Perché cade a terra","Perché sale su un albero","Perché litiga con un bambino"],a:0},
+{q:"Chi raccoglie il braccio di Giovanni?",o:["Una buona donna","Un poliziotto","Il signore di prima","Un bambino"],a:0},
+{q:"Che cosa fa la donna con il braccio?",o:["Lo porta alla mamma di Giovanni","Lo butta via","Lo dà al cane","Lo mette in un barattolo"],a:0},
+{q:"Come riconosce la mamma il piede di Giovanni?",o:["Dalla scarpa col buco","Dal colore della pelle","Dalla misura","Dall’odore"],a:0},
+{q:"Chi arriva con gli altri pezzetti di Giovanni?",o:["Una vecchietta, il garzone del fornaio, un tranviere e una maestra in pensione","Solo la polizia","I compagni di scuola","Il medico"],a:0},
+{q:"Come arriva Giovanni alla fine?",o:["Saltellando su una gamba sola","Correndo","In bicicletta","Portato dalla donna"],a:0},
+{q:"Che cosa fa la mamma quando arriva Giovanni?",o:["Scuote la testa, lo rimette a posto e gli dà un bacio","Si arrabbia e lo manda a letto","Ride e lo lascia fuori","Chiama il medico"],a:0},
+{q:"Che cosa chiede Giovanni alla fine?",o:["Se manca qualcosa e se è stato bravo","Se può uscire di nuovo","Dove è la sua mano","Che cosa c’è per cena"],a:0},
+{q:"Che cosa risponde la mamma?",o:["Che è stato proprio bravo","Che è troppo distratto","Che deve studiare","Che è in castigo"],a:0}
+],
+f:[
+{s:"Mamma, vado a fare una ___.",a:["passeggiata"]},
+{s:"Ma sta’ attento quando ___ la strada.",a:["attraversi"]},
+{s:"Sei sempre tanto ___.",a:["distratto"]},
+{s:"Ogni tanto si ferma e si ___.",a:["tocca"]},
+{s:"Vedi? Hai già perso una ___.",a:["mano"]},
+{s:"Invece trova un ___ vuoto.",a:["barattolo"]},
+{s:"Perché ha visto un cane ___.",a:["zoppo"]},
+{s:"Per raggiungere il cane perde tutto un ___.",a:["braccio"]},
+{s:"Lo riconosco dalla scarpa col ___.",a:["buco"]},
+{s:"Finalmente arriva Giovanni, saltellando su una gamba ___.",a:["sola"]},
+{s:"Una buona donna lo chiama: «Giovanni, Giovanni, il tuo ___!»",a:["braccio"]},
+{s:"Dopo un altro po’ arriva una ___, poi il garzone del fornaio.",a:["vecchietta"]}
+],
+e:[
+{q:"Perché Giovanni è un ragazzo distratto? Fai due esempi.",a:"Perché non sta attento a quello che fa: guarda le vetrine, le macchine e le nuvole e perde una mano. Poi, per seguire un cane zoppo, perde anche un braccio senza accorgersene."},
+{q:"Che cosa fa la mamma quando Giovanni torna a casa?",a:"Scuote la testa, lo rimette a posto e gli dà un bacio. Non si arrabbia: è abituata al figlio distratto."},
+{q:"Descrivi la scena in cui Giovanni perde il braccio.",a:"Giovanni vede un cane zoppo e corre per raggiungerlo prima che giri l’angolo. Corre così tanto che perde tutto un braccio, ma non se ne accorge e continua a correre."},
+{q:"Che cosa portano le persone alla mamma di Giovanni?",a:"Portano i pezzetti del corpo di Giovanni: prima un braccio, poi un piede, poi una gamba, un orecchio e il naso. Ogni persona li ha trovati per strada."},
+{q:"Perché secondo te il testo fa ridere?",a:"Perché è esagerato: Giovanni perde pezzi del corpo come se fossero oggetti, e nessuno si stupisce troppo. La mamma lo rimette insieme come un giocattolo."},
+{q:"Che cosa vuole dire l’autore con questa storia?",a:"Vuole farci ridere dei bambini distratti, ma anche dire che i genitori accettano i figli come sono. La mamma non si lamenta: lo rimette a posto e gli dà un bacio."},
+{q:"Come si comportano le altre persone con Giovanni?",a:"Sono gentili: un signore lo avverte, una donna raccoglie il braccio e lo porta alla mamma, altre persone portano gli altri pezzetti. Nessuno lo prende in giro."}
+]}
+},
+{
+id:"voce", n:"٨", title:"La voce che trema", author:"di Bianca Pitzorno",
+src:"Testo di classe — La voce che trema", c1:"#9d174d", c2:"#ec4899", tag:"Una storia sul coraggio",
+s:[
+["Nella classe seconda A tutti parlano volentieri.","في الفصل الثاني (أ) الجميع يتكلمون بحماس."],
+["Alzano la mano, raccontano storie, leggono ad alta voce.","يرفعون أيديهم، ويحكون قصصًا، ويقرؤون بصوت عالٍ."],
+["Tutti tranne Sofia.","الجميع إلا صوفيا."],
+["Quando la maestra dice:","عندما تقول المعلمة:"],
+["— Chi vuole leggere il prossimo paragrafo?","«من يريد قراءة الفقرة التالية؟»"],
+["Sofia abbassa lo sguardo.","تخفض صوفيا بصرها."],
+["Il suo cuore batte forte.","قلبها يدق بقوة."],
+["Lei sa leggere bene.","هي تعرف القراءة جيدًا."],
+["A casa legge sempre.","في البيت تقرأ دائمًا."],
+["Ma davanti agli altri la sua voce trema.","لكن أمام الآخرين صوتها يرتجف."],
+["Un giorno la maestra la chiama:","في يوم من الأيام تناديها المعلمة:"],
+["— Sofia, vuoi provare tu?","«صوفيا، هل تريدين أن تجربي أنتِ؟»"],
+["La classe diventa silenziosa.","يصبح الفصل صامتًا."],
+["Sofia si alza lentamente.","تقف صوفيا ببطء."],
+["Inizia a leggere.","تبدأ القراءة."],
+["La prima frase esce piano.","تخرج الجملة الأولى بصوت خافت."],
+["Alla seconda parola la voce si rompe.","وعند الكلمة الثانية ينكسر صوتها."],
+["Qualcuno in fondo ride.","أحدهم في آخر الفصل يضحك."],
+["Sofia sente il viso diventare caldo.","تشعر صوفيا أن وجهها يحترّ."],
+["— Scusa… — sussurra.","«آسفة...» تهمس."],
+["La maestra interviene con calma:","تتدخل المعلمة بهدوء:"],
+["— Nessuno nasce coraggioso. Il coraggio si allena.","«لا أحد يولد شجاعًا. الشجاعة تتمرّن»."],
+["Poi guarda la classe:","ثم تنظر إلى الفصل:"],
+["— Ascoltare è un gesto di rispetto.","«الاستماع تصرف فيه احترام»."],
+["Sofia respira profondamente e riprende a leggere.","تتنفس صوفيا بعمق وتعيد القراءة."],
+["La voce è ancora fragile, ma continua.","الصوت ما زال ضعيفًا، لكنها تستمر."],
+["Quando finisce, nessuno ride.","عندما تنتهي، لا يضحك أحد."],
+["Anzi, Martina inizia ad applaudire.","بل تبدأ مارتينا التصفيق."],
+["Poi anche gli altri.","ثم الآخرون أيضًا."],
+["Sofia torna al suo posto.","تعود صوفيا إلى مكانها."],
+["Non è perfetta.","ليست مثالية."],
+["La voce trema ancora un po’.","صوتها ما زال يرتجف قليلًا."],
+["Ma dentro sente qualcosa di nuovo.","لكنها تشعر بداخلها بشيء جديد."],
+["Non è più solo paura.","لم يعد خوفًا فقط."],
+["È anche orgoglio.","إنه فخر أيضًا."],
+["Nei giorni seguenti alza la mano una volta.","في الأيام التالية ترفع يدها مرة."],
+["Poi due.","ثم مرتين."],
+["Non perché la paura sparisce,","ليس لأن الخوف يختفي،"],
+["ma perché decide di non lasciarla vincere.","بل لأنها تقرر ألا تتركه ينتصر."],
+["La maestra le sorride:","تبتسم لها المعلمة:"],
+["— Vedi? La tua voce è più forte di quanto pensi.","«أرأيتِ؟ صوتك أقوى مما تتخيلين»."],
+["Sofia capisce che essere bravi non significa non avere paura.","تفهم صوفيا أن أن تكون ماهرًا لا يعني ألا تخاف."],
+["Significa parlare anche quando la voce trema.","بل يعني أن تتكلم حتى عندما يرتجف صوتك."],
+["Morale:","العبرة:"],
+["Il coraggio non è assenza di paura, ma la scelta di affrontarla.","الشجاعة ليست غياب الخوف، بل اختيار مواجهته."]
+],
+w:[
+["la classe","الفصل / الصف"],["volentieri","بحماس / عن طيب خاطر"],["raccontare storie","يحكي قصصًا"],["ad alta voce","بصوت عالٍ"],
+["tranne","إلا / ما عدا"],["il paragrafo","الفقرة"],["abbassare lo sguardo","يخفض بصره"],["battere forte","يدق بقوة"],
+["davanti agli altri","أمام الآخرين"],["tremare","يرتجف"],["provare","يحاول / يجرب"],["silenzioso","صامت"],
+["lentamente","ببطء"],["la frase","الجملة"],["rompersi","ينكسر"],["in fondo","في آخر القاعة"],
+["il viso","الوجه"],["caldo","حار / دافئ"],["sussurrare","يهمس"],["intervenire","يتدخل"],
+["con calma","بهدوء"],["coraggioso","شجاع"],["allenarsi","يتدرب / يتمرن"],["ascoltare","يستمع"],
+["il gesto","التصرف"],["il rispetto","الاحترام"],["respirare","يتنفس"],["profondamente","بعمق"],
+["fragile","هش / ضعيف"],["applaudire","يصفق"],["il posto","المكان"],["perfetto","مثالي"],
+["la paura","الخوف"],["l’orgoglio","الفخر"],["sparire","يختفي"],["vincere","ينتصر"],
+["sorridere","يبتسم"],["forte","قوي"],["capire","يفهم"],["la scelta","الاختيار"],
+["affrontare","يواجه"],["l’assenza","الغياب"]
+],
+q:null,
+b:{
+m:[
+{q:"In che classe è Sofia?",o:["Nella seconda A","Nella prima B","Nella terza A","Nella quinta"],a:0},
+{q:"Come sono gli altri alunni della classe?",o:["Parlano volentieri, alzano la mano e leggono ad alta voce","Stanno sempre zitti","Non vogliono leggere","Hanno paura della maestra"],a:0},
+{q:"Chi non parla volentieri?",o:["Sofia","Martina","La maestra","Nessuno"],a:0},
+{q:"Che cosa chiede la maestra alla classe?",o:["Chi vuole leggere il prossimo paragrafo","Chi vuole uscire","Chi ha fatto i compiti","Chi vuole cantare"],a:0},
+{q:"Che cosa fa Sofia quando la maestra fa la domanda?",o:["Abbassa lo sguardo","Alza la mano","Ride","Si alza in piedi"],a:0},
+{q:"Come batte il cuore di Sofia?",o:["Forte","Piano","Non batte","In modo strano"],a:0},
+{q:"Sofia sa leggere bene?",o:["Sì, a casa legge sempre","No, legge male","Solo le poesie","Solo in italiano"],a:0},
+{q:"Perché non legge ad alta voce in classe?",o:["Perché davanti agli altri la sua voce trema","Perché non sa leggere","Perché non le piace leggere","Perché è stanca"],a:0},
+{q:"Che cosa dice la maestra quando la chiama?",o:["«Sofia, vuoi provare tu?»","«Sofia, vieni alla lavagna»","«Sofia, esci»","«Sofia, hai studiato?»"],a:0},
+{q:"Come diventa la classe quando Sofia si alza?",o:["Silenziosa","Rumorosa","Vuota","Allegra"],a:0},
+{q:"Che cosa succede alla seconda parola?",o:["La voce si rompe","Sofia smette di leggere","Sofia ride","La maestra la ferma"],a:0},
+{q:"Chi ride mentre Sofia legge?",o:["Qualcuno in fondo alla classe","Martina","La maestra","Tutti"],a:0},
+{q:"Che cosa sente Sofia sul viso?",o:["Caldo","Freddo","Dolore","Niente"],a:0},
+{q:"Che cosa dice la maestra del coraggio?",o:["Che nessuno nasce coraggioso e il coraggio si allena","Che il coraggio è un dono","Che i coraggiosi non hanno paura","Che il coraggio non serve a scuola"],a:0},
+{q:"Che cosa dice la maestra dell’ascoltare?",o:["Che è un gesto di rispetto","Che è difficile","Che è noioso","Che è obbligatorio"],a:0},
+{q:"Chi inizia ad applaudire per prima?",o:["Martina","La maestra","Sofia","Il bambino in fondo"],a:0},
+{q:"Che cosa sente Sofia dentro di sé alla fine?",o:["Orgoglio, oltre alla paura","Solo rabbia","Solo stanchezza","Niente"],a:0},
+{q:"Quante volte alza la mano nei giorni seguenti?",o:["Una volta, poi due","Mai","Sempre","Dieci volte"],a:0},
+{q:"Che cosa capisce Sofia alla fine?",o:["Che essere bravi significa parlare anche quando la voce trema","Che è meglio non leggere in classe","Che la maestra ha sempre ragione","Che gli altri non la ascoltano"],a:0}
+],
+f:[
+{s:"Nella classe seconda A tutti parlano ___.",a:["volentieri"]},
+{s:"Sofia ___ lo sguardo.",a:["abbassa"]},
+{s:"Il suo cuore batte ___.",a:["forte"]},
+{s:"Ma davanti agli altri la sua voce ___.",a:["trema"]},
+{s:"La classe diventa ___.",a:["silenziosa"]},
+{s:"Alla seconda parola la voce si ___.",a:["rompe"]},
+{s:"Nessuno nasce ___. Il coraggio si allena.",a:["coraggioso"]},
+{s:"Ascoltare è un gesto di ___.",a:["rispetto"]},
+{s:"Non è più solo paura. È anche ___.",a:["orgoglio"]},
+{s:"Sofia capisce che essere bravi non significa non avere ___.",a:["paura"]},
+{s:"La maestra le ___: «Vedi? La tua voce è più forte di quanto pensi».",a:["sorride"]}
+],
+e:[
+{q:"Perché Sofia non vuole leggere ad alta voce?",a:"Perché davanti agli altri la sua voce trema. A casa legge sempre e sa leggere bene, ma in classe ha paura di sbagliare e di essere presa in giro."},
+{q:"Che cosa fa la maestra per aiutarla?",a:"La chiama con dolcezza e le chiede se vuole provare. Quando Sofia sbaglia non si arrabbia: dice che nessuno nasce coraggioso e che il coraggio si allena, e ricorda alla classe che ascoltare è un gesto di rispetto."},
+{q:"Come reagisce la classe quando Sofia finisce di leggere?",a:"Nessuno ride più. Martina inizia ad applaudire e poi applaudono anche gli altri."},
+{q:"Che cosa significa «il coraggio si allena»?",a:"Significa che il coraggio non è una cosa che si ha dalla nascita: si diventa coraggiosi provando, anche quando si ha paura. Ogni volta che Sofia alza la mano, si allena."},
+{q:"Perché Sofia alza la mano nei giorni seguenti?",a:"Perché decide di non lasciare vincere la paura. Non è che la paura sparisca: lei sceglie di parlare lo stesso."},
+{q:"Che cosa hai imparato da questa storia?",a:"Che avere paura è normale e che essere bravi non significa non avere paura. Significa parlare anche quando la voce trema."},
+{q:"Come si sente Sofia dopo aver letto tutto il paragrafo?",a:"Si sente stanca ma orgogliosa: dentro di sé c’è qualcosa di nuovo, non solo paura ma anche orgoglio."}
+]}
+},
+{
+id:"nonimporta", n:"٩", title:"Uno scricciolo di nome Nonimporta", author:"", 
+src:"Testo di classe — د/ مارينا", c1:"#1e3a8a", c2:"#3b82f6", tag:"Una storia da leggere",
+s:[
+["Un giorno, uno scricciolo di nome Nonimporta stava festeggiando nel parco.","في يوم من الأيام، كان طائر صغير اسمه «نونيمبورتا» (مش مهم) يحتفل في الحديقة."],
+["Era molto felice perché aveva in mente di farsi un giro sulla sua altalena preferita.","كان سعيدًا جدًا لأنه كان ينوي أن يلعب على أرجوحته المفضلة."],
+["Ma proprio su quella altalena si stava dondolando Dario il Duro.","لكن على هذه الأرجوحة بالذات كان يتأرجح داريو القاسي."],
+["“Non puoi salire su questa altalena”, dice Dario il Duro, tirando fuori la sua linguaccia “perché io non te la lascerò mai”.","«لا تستطيع أن تركب هذه الأرجوحة»، يقول داريو القاسي وهو يُخرج لسانه، «لأنني لن أتركها لك أبدًا»."],
+["“Non importa”, risponde Nonimporta, e si mette nella tasca dei pantaloncini tutta la tristezza provocata dall’idea di non poter salire sulla sua altalena preferita.","«مش مهم»، يرد نونيمبورتا، ويضع في جيب شورته كل الحزن الذي سببته فكرة أنه لن يستطيع ركوب أرجوحته المفضلة."],
+["Proprio in quel momento sbuca dal nulla un amico di Nonimporta, Ciccio Potevandarepeggio.","في تلك اللحظة بالذات يظهر فجأة صديق لنونيمبورتا اسمه تشيتشو «كان ممكن أسوأ»."],
+["Insieme si dirigono verso il loro negozio preferito di dolcetti appiccicosi.","يتجهان معًا نحو محلهما المفضل للحلويات اللزجة."],
+["Mentre camminano Nonimporta scivola dentro una pozzanghera.","وأثناء سيرهما ينزلق نونيمبورتا داخل بركة ماء."],
+["“Poteva andare peggio”, dice Ciccio, “avresti potuto romperti una gamba”.","«كان ممكن يبقى أسوأ»، يقول تشيتشو، «كان ممكن تكسر رجلك»."],
+["“Non importa”, risponde Nonimporta, e intanto si infila in tasca tutto lo schifo e il fastidio di essersi bagnato e sporcato nella pozzanghera.","«مش مهم»، يرد نونيمبورتا، وفي الأثناء يدسّ في جيبه كل القرف والضيق من أنه تبلل وتوسخ في البركة."],
+["Una volta arrivati al negozio di dolcetti appiccicosi, stavano proprio per lanciarsi su certe ciambelline morbide alle fragole quando all’improvviso Picchiaforte, che se ne stava lì accanto, inizia a spalmare della marmellata sui capelli di Nonimporta.","بعد وصولهما إلى محل الحلويات اللزجة، وكانا على وشك الانقضاض على بعض الدونات الطرية بالفراولة، بدأ فجأة «بيكيافورتي» الذي كان واقفًا بجانبهما يدهن المربى على شعر نونيمبورتا."],
+["“Non importa” dice Nonimporta e cerca di deglutire assieme a un grosso boccone di ciambellina alle fragole tutta la rabbia che gli aveva fatto venire Picchiaforte.","«مش مهم» يقول نونيمبورتا ويحاول أن يبتلع مع لقمة كبيرة من الدونات بالفراولة كل الغضب الذي سببه له بيكيافورتي."],
+["E così gli viene anche un gran mal di pancia.","وهكذا أصابه أيضًا مغص شديد في بطنه."],
+["Per tirarsi un po’ su di morale, Nonimporta e Ciccio decidono di andare a farsi un giro allo zoo.","لرفع معنوياتهما قليلًا، يقرر نونيمبورتا وتشيتشو الذهاب في جولة إلى حديقة الحيوان."],
+["Ma quando arrivano, si accorgono che lo zoo è chiuso.","لكن عندما يصلان يلاحظان أن حديقة الحيوان مغلقة."],
+["“Poteva andare peggio”, dice Ciccio, “poteva esserci bruciato in un incendio!”","«كان ممكن يبقى أسوأ»، يقول تشيتشو، «كان ممكن تحترق في حريق!»"],
+["“Non importa”, dice Nonimporta, e nasconde in un calzino il dispiacere della chiusura dello zoo.","«مش مهم»، يقول نونيمبورتا، ويخبّئ في جورب أسفه على إغلاق حديقة الحيوان."],
+["Il giorno dopo, il migliore amico di Nonimporta gli dice che si era trovato un nuovo migliore amico e lo lascia solo.","في اليوم التالي، يقول له أفضل أصدقائه إنه وجد صديقًا مقربًا جديدًا، ويتركه وحيدًا."],
+["E il giorno dopo ancora, qualcuno gli dice che puzzava.","وبعد يوم آخر، قال له أحدهم إن رائحته كريهة."],
+["E il giorno dopo ancora, un tipo gli ruba la sua pistola ad acqua.","وبعد يوم آخر، سرق منه شخص مسدس الماء الخاص به."],
+["E quando, il giorno dopo ancora, decide di farsi una nuotata nel mare, posa il piede sopra una medusa.","وعندما قرر، في اليوم التالي، أن يسبح في البحر، وضع قدمه فوق قنديل بحر."]
+],
+w:[
+["lo scricciolo","طائر الدخلة (طائر صغير)"],["festeggiare","يحتفل"],["il parco","الحديقة"],["felice","سعيد"],
+["l’altalena","الأرجوحة"],["dondolarsi","يتأرجح"],["la linguaccia","مدّ اللسان"],["la tristezza","الحزن"],
+["la tasca","الجيب"],["i pantaloncini","الشورت"],["sbucare","يظهر فجأة"],["il negozio","المحل"],
+["i dolcetti","الحلويات الصغيرة"],["appiccicoso","لزج"],["scivolare","ينزلق"],["la pozzanghera","بركة الماء"],
+["peggio","أسوأ"],["la gamba","الساق"],["rompersi","ينكسر"],["lo schifo","القرف"],["il fastidio","الضيق / الإزعاج"],
+["bagnato","مبلول"],["sporcato","متسخ"],["la ciambellina","الدونات الصغيرة"],["la fragola","الفراولة"],
+["morbido","طري"],["spalmare","يدهن"],["la marmellata","المربى"],["i capelli","الشعر"],["deglutire","يبتلع"],
+["il boccone","اللقمة"],["la rabbia","الغضب"],["il mal di pancia","وجع البطن"],["il morale","المعنويات"],
+["lo zoo","حديقة الحيوان"],["chiuso","مغلق"],["l’incendio","الحريق"],["bruciato","محروق"],["il calzino","الجورب"],
+["il dispiacere","الأسف / الحزن"],["la chiusura","الإغلاق"],["puzzare","تفوح منه رائحة كريهة"],
+["rubare","يسرق"],["la pistola ad acqua","مسدس الماء"],["la nuotata","السباحة"],["il mare","البحر"],["la medusa","قنديل البحر"]
+],
+q:null,
+b:{
+m:[
+{q:"Come si chiama lo scricciolo?",o:["Nonimporta","Ciccio","Picchiaforte","Dario"],a:0},
+{q:"Che cosa voleva fare Nonimporta nel parco?",o:["Andare sulla sua altalena preferita","Mangiare un gelato","Giocare a pallone","Dormire"],a:0},
+{q:"Chi era sull’altalena?",o:["Dario il Duro","Ciccio Potevandarepeggio","Picchiaforte","Un bambino piccolo"],a:0},
+{q:"Che cosa fa Dario il Duro?",o:["Gli dice che non può salire e gli fa la linguaccia","Lo aiuta a salire","Chiama la mamma","Gli dà un dolcetto"],a:0},
+{q:"Che cosa risponde Nonimporta?",o:["«Non importa»","«Va bene, aspetto»","«Ti picchio»","«Chiamo la polizia»"],a:0},
+{q:"Dove mette la tristezza?",o:["Nella tasca dei pantaloncini","In un sacchetto","Sotto l’altalena","Nel cestino"],a:0},
+{q:"Chi è l’amico di Nonimporta?",o:["Ciccio Potevandarepeggio","Dario il Duro","Picchiaforte","Martina"],a:0},
+{q:"Dove vanno i due amici?",o:["Al negozio di dolcetti appiccicosi","Alla scuola","Al mare","A casa di Dario"],a:0},
+{q:"Che cosa succede mentre camminano?",o:["Nonimporta scivola in una pozzanghera","Trovano un tesoro","Si perdono","Incontrano la maestra"],a:0},
+{q:"Che cosa dice Ciccio quando Nonimporta cade?",o:["«Poteva andare peggio»","«Che sfortuna»","«Ti aiuto»","«Andiamo via»"],a:0},
+{q:"Che cosa fa Picchiaforte al negozio?",o:["Spalma la marmellata sui capelli di Nonimporta","Gli ruba la ciambellina","Lo invita a casa","Gli dice una bugia"],a:0},
+{q:"Che cosa gli viene dopo?",o:["Un gran mal di pancia","Il mal di testa","La febbre","Il raffreddore"],a:0},
+{q:"Dove decidono di andare per tirarsi su di morale?",o:["Allo zoo","Al cinema","In piscina","A casa"],a:0},
+{q:"Che cosa scoprono arrivati allo zoo?",o:["Che è chiuso","Che è gratis","Che c’è una festa","Che è pieno"],a:0},
+{q:"Che cosa fa il migliore amico il giorno dopo?",o:["Gli dice che ha un nuovo migliore amico e lo lascia solo","Gli porta un regalo","Lo invita a pranzo","Gli chiede scusa"],a:0},
+{q:"Che cosa gli dice qualcuno il giorno dopo ancora?",o:["Che puzza","Che è bravo","Che è simpatico","Che è cresciuto"],a:0},
+{q:"Che cosa gli ruba un tipo?",o:["La pistola ad acqua","Lo zaino","Le scarpe","Il gelato"],a:0},
+{q:"Che cosa gli succede quando va al mare?",o:["Posa il piede su una medusa","Perde il costume","Trova un pesce","Si addormenta"],a:0}
+],
+f:[
+{s:"Un giorno, uno scricciolo di nome ___ stava festeggiando nel parco.",a:["nonimporta","non importa"]},
+{s:"Ma proprio su quella altalena si stava dondolando ___.",a:["dario il duro"]},
+{s:"«___», risponde Nonimporta.",a:["non importa","nonimporta"]},
+{s:"Si mette nella ___ dei pantaloncini tutta la tristezza.",a:["tasca"]},
+{s:"Mentre camminano Nonimporta scivola dentro una ___.",a:["pozzanghera"]},
+{s:"Picchiaforte inizia a spalmare della ___ sui capelli di Nonimporta.",a:["marmellata"]},
+{s:"Gli viene anche un gran mal di ___.",a:["pancia"]},
+{s:"Si accorgono che lo zoo è ___.",a:["chiuso"]},
+{s:"Un tipo gli ruba la sua pistola ad ___.",a:["acqua"]},
+{s:"Posa il piede sopra una ___.",a:["medusa"]},
+{s:"Per tirarsi un po’ su di ___, Nonimporta e Ciccio decidono di andare allo zoo.",a:["morale"]},
+{s:"Il giorno dopo, il migliore amico gli dice che si era trovato un nuovo ___ amico.",a:["migliore"]}
+],
+e:[
+{q:"Perché il protagonista si chiama Nonimporta?",a:"Perché risponde sempre «Non importa» a tutto quello che gli succede. Non protesta mai, anche quando gli altri sono ingiusti con lui."},
+{q:"Che cosa fa Nonimporta con i suoi sentimenti? Che cosa ne pensi?",a:"Non li esprime: li nasconde in tasca, in un calzino, dentro di sé. Così si ritrova pieno di tristezza e di rabbia, e alla fine sta male. Secondo me è meglio parlare e dire quello che si sente."},
+{q:"Racconta una delle situazioni in cui Nonimporta si sente triste o arrabbiato.",a:"Per esempio quando Dario il Duro non lo lascia salire sull’altalena e gli fa la linguaccia. Nonimporta non protesta: mette la tristezza nella tasca dei pantaloncini."},
+{q:"Chi è Ciccio Potevandarepeggio e che cosa rappresenta?",a:"È l’amico di Nonimporta. Si chiama così perché dice sempre «Poteva andare peggio». Rappresenta le persone che non aiutano davvero: invece di consolare, minimizzano il problema."},
+{q:"Che cosa succede quando Nonimporta va allo zoo?",a:"Arriva allo zoo con Ciccio per tirarsi su di morale, ma scopre che lo zoo è chiuso. Allora nasconde il dispiacere in un calzino."},
+{q:"Secondo te, che cosa dovrebbe imparare Nonimporta?",a:"Che dire sempre «non importa» non fa passare il dolore. Dovrebbe dire quello che sente, chiedere aiuto e scegliere amici che lo ascoltano davvero."},
+{q:"Racconta che cosa succedono nei giorni dopo la visita allo zoo.",a:"Il suo migliore amico gli dice che ha trovato un nuovo migliore amico e lo lascia solo. Poi qualcuno gli dice che puzza, un tipo gli ruba la pistola ad acqua e, quando va al mare, mette il piede su una medusa."},
+{q:"Che tono ha questa storia? È triste o divertente? Perché?",a:"È divertente ma anche un po’ triste. I nomi dei personaggi fanno ridere (Nonimporta, Potevandarepeggio, Picchiaforte), però le cose che succedono a Nonimporta sono davvero tristi."}
+]}
+}
+];
+/* ===== Dati: la prova d'esame originale ===== */
+const ESAME={
+u:"جامعة عين شمس · كلية الألسن · قسم اللغة الإيطالية · الفرقة الأولى",
+titolo:"امتحان يناير ٢٠٢٦ – ٢٠٢٧ (تخلفات)",
+meta:[["اسم المقرر","نصوص عامة"],["كود المقرر","IT-TXTP11"],["زمن الامتحان","ساعتان"],["الدرجة","48 درجة"],["عدد الصفحات","2"],["تاريخ الامتحان","13/12/2026"]],
+parti:[
+{t:"PRIMA PARTE",ar:"الجزء الأول",pts:16,
+ A:{lab:"A) Scegliere la risposta giusta",ar:"اختر الإجابة الصحيحة",pts:"4 punti",items:[
+  {q:"Cosa sente la rana quando vede il bue?",o:["Paura","Gioia","Invidia"],a:2},
+  {q:"Cosa fa la rana per diventare più grande?",o:["Mangia tanto","Si gonfia","Salta in alto"],a:1},
+  {q:"Come si sente Giovanni quando esce di casa?",o:["Triste","Annoiato","Allegro"],a:2},
+  {q:"Davanti agli altri la voce di Sofia:",o:["È forte","Trema","Sparisce"],a:1}]},
+ B:{lab:"B) Completare le seguenti frasi",ar:"أكمل الجمل التالية",pts:"4 punti",items:[
+  {s:"La rana vive in un ___.",a:"prato",p:"2 punti"},
+  {s:"La maestra dice che il coraggio si ___.",a:"allena",p:"2 punti"}]},
+ C:{lab:"C) Rispondere alle seguenti domande",ar:"أجب عن الأسئلة التالية",pts:"8 punti",items:[
+  {q:"Che cosa fa la rana quando vede il bue? Qual è la fine della sua storia? E perché?",p:"4 punti",
+   a:"La rana vede un grande bue che pascola nell’erba e prova invidia per la sua grandezza, così decide di imitarlo. Si gonfia sempre di più, ma i figli le dicono che il bue è molto più grande. Alla fine la sua pelle scoppia e la rana muore. Perché non accetta di essere piccola e non ascolta i consigli dei suoi figli."},
+  {q:"Che cosa ha chiesto Giovanni alla mamma? Che cosa ha perso e perché?",p:"4 punti",
+   a:"Giovanni ha chiesto alla mamma il permesso di andare a fare una passeggiata («Mamma, vado a fare una passeggiata»). Ha perso una mano, poi un braccio, un piede, una gamba, un orecchio e il naso, perché è molto distratto: guarda le vetrine, le macchine e le nuvole e non sta attento a quello che fa."}]}
+},
+{t:"SECONDA PARTE",ar:"الجزء الثاني",pts:16,
+ A:{lab:"A) Scegliere la risposta giusta",ar:"اختر الإجابة الصحيحة",pts:"4 punti",items:[
+  {q:"Nel parco, Dario il Duro ................... lo scricciolo",o:["provoca","picchia","insulta"],a:0},
+  {q:"Cosa fa Nonimporta con la sua tristezza?",o:["la butta via","l’esprime","la nasconde nella tasca"],a:2},
+  {q:"Ciccio Potevandarepeggio è un amico",o:["pessimista","migliore","ottimista"],a:2},
+  {q:"Lo spiritello appare a Nonimporta per",o:["rimproverarlo","dargli una mano","dirgli la verità"],a:1,
+   note:"هذا التفصيل (lo spiritello) مش موجود في النص المرفق؛ الإجابة الأقرب حسب الورقة: b) dargli una mano."}]},
+ B:{lab:"B) Completare le seguenti frasi",ar:"أكمل الجمل التالية",pts:"4 punti",items:[
+  {s:"Nonimporta è sfortunato perché ___.",a:"tutto gli va storto: perde l’altalena, cade nella pozzanghera, Picchiaforte gli mette la marmellata sui capelli, lo zoo è chiuso e il migliore amico lo lascia solo",p:"2 punti"},
+  {s:"Al negozio di dolcetti appiccicosi, Picchiaforte ___.",a:"spalma della marmellata sui capelli di Nonimporta",p:"2 punti"}]},
+ C:{lab:"C) Rispondere alle seguenti domande",ar:"أجب عن الأسئلة التالية",pts:"8 punti",items:[
+  {q:"Nonimporta si ritrova pieno zeppo di preoccupazioni, tristezze, rabbie e paure. Spiegate il perché.",p:"4 punti",
+   a:"Perché Nonimporta non dice mai quello che sente: risponde sempre «Non importa» e nasconde dentro di sé la tristezza, il fastidio, lo schifo e la rabbia. Così tutte queste emozioni si accumulano e alla fine gli fanno anche male alla pancia."},
+  {q:"Racconta una delle situazioni in cui Nonimporta si sente triste o arrabbiato.",p:"4 punti",
+   a:"Per esempio quando Dario il Duro gli dice che non può salire sulla sua altalena preferita e gli fa la linguaccia. Nonimporta non protesta: mette tutta la tristezza nella tasca dei pantaloncini."}]}
+},
+{t:"TERZA PARTE",ar:"الجزء الثالث",pts:16,
+ A:{lab:"A) Scegliere la risposta giusta",ar:"اختر الإجابة الصحيحة",pts:"4 punti",items:[
+  {q:"Cion Cion Blu coltiva ...................",o:["aranci","fichi","meli","peri"],a:0},
+  {q:"Per la narratrice del testo “Bianca”, stare in tre è ...................",o:["difficile","facile","normale","strano"],a:0},
+  {q:"Vincenzo ha regalato a Giulio una ...................",o:["mela","palla","penna","racchetta"],a:3},
+  {q:"Nel testo di Anna Vivarelli, Juri è un ragazzo ...................",o:["egiziano","italiano","russo","ucraino"],a:3}]},
+ B:{lab:"B) Completare ogni frase con le parole adatte",ar:"أكمل كل جملة بالكلمات المناسبة",pts:"4 punti",items:[
+  {s:"Nel testo di Raffaele La Capria, la ___ è un animale cacciatore.",a:"volpe"},
+  {s:"Il testo “Parla Matteo” è tratto da ___.",a:"Tre paia di occhi"},
+  {s:"Stefano Bordiglioni è l’autore del testo ___.",a:"Diario di Giulio"},
+  {s:"L’autore di Cion Cion Blu è ___.",a:"Pino Carpi"}]},
+ C:{lab:"C) Rispondere alle seguenti domande",ar:"أجب عن الأسئلة التالية",pts:"8 punti",items:[
+  {q:"Qual è il testo che ti è piaciuto di più “La volpe e il riccio” o “Bianca”? E perché?",p:"4 punti",
+   a:"Risposta personale. Esempio: Mi è piaciuto di più «La volpe e il riccio» perché la storia è breve e divertente: la volpe è furba, ma il riccio con una sola mossa riesce sempre a salvarsi. / Oppure: Mi è piaciuto «Bianca» perché parla di un’amicizia vera, con sincerità e gelosia."},
+  {q:"Riscrivere il prossimo paragrafo con parole tue!",p:"4 punti",
+   pre:"Giacomo è altissimo, ma non mi fa paura perché siamo amici. È comodo avere un amico così grosso, perché mi difende da quelli che mi danno fastidio. Porto l’apparecchio ai denti e molti mi prendono in giro perché quando parlo non si capisce niente. Se c’è Giacomo, nessuno però dice una parola, né in faccia né dietro le spalle.",
+   a:"Esempio di riscrittura: Il mio amico Giacomo è molto alto, però con me è gentile e non mi spaventa. Avere un amico grande è utile, perché mi protegge da chi mi prende in giro. Io porto l’apparecchio ai denti e parlo male, e per questo molti ridono di me. Ma quando c’è Giacomo, tutti stanno zitti: nessuno parla male di me, né davanti né dietro."}]}
+}
+]};
+/* ===== App logic ===== */
+const TEXTS=[...T1,...T2,...T3];
+const SHORT=["Cion Cion Blu","Bianca","Diario di Giulio","Parla Matteo","La volpe e il riccio","La rana e il bue","Il distratto","La voce che trema","Nonimporta"];
+const LET=["a","b","c","d","e"];
+const LSKEY="testi_v1";
+
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const ic=(n)=>{
+ const d={check:'<path d="M4 12.5l5 5L20 6.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M8 5.5v13l11-6.5z" class="f"/>',
+  sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/>',
+  moon:'<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'};
+ return '<svg viewBox="0 0 24 24">'+(d[n]||"")+'</svg>';
+};
+
+/* ---------- state ---------- */
+let store={theme:null,rate:0.8,prog:{},used:{m:[],f:[],e:[]},stats:{played:0,cards:0,ans:0}};
+try{const raw=localStorage.getItem(LSKEY);if(raw)store=Object.assign(store,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(LSKEY,JSON.stringify(store));}catch(e){}}
+
+let cur=0, ans={}, fil={}, revealed={};
+let curPaper=null;
+
+/* ---------- audio ---------- */
+const PREFIX={cion:"cion",bianca:"bianca",giulio:"giulio",matteo:"matteo",volpe:"volpe",rana:"rana",distratto:"passeggiata",voce:"sofia",nonimporta:"nonimporta"};
+const SENT_AUDIO=(typeof window!=="undefined"&&window.SENT_AUDIO)?window.SENT_AUDIO:{};   /* clip di Beatrice: "cion-001" -> dataURI */
+const audioCache={};
+let player=null;
+function clipKey(t,i){return PREFIX[t.id]+"-"+String(i+1).padStart(3,"0");}
+function updateHeroBar(t){
+  const pr=store.prog[t.id]||[];
+  const pc=Math.round(pr.length/t.s.length*100);
+  const bar=$(".thero .bar i"), lab=$(".thero .barlab"), mini=$(".thero.mini .mini-p");
+  if(bar)bar.style.width=pc+"%";
+  if(lab)lab.textContent="سمعت "+pr.length+" من "+t.s.length+" جملة";
+  if(mini)mini.innerHTML="<b>"+pc+"%</b><small>"+pr.length+"/"+t.s.length+"</small>";
+}
+function playSent(i,done){
+  const t=TEXTS[cur], rows=$$(".sent");
+  rows.forEach(r=>r.classList.remove("playing"));
+  if(rows[i])rows[i].classList.add("playing");
+  const pr=store.prog[t.id]||(store.prog[t.id]=[]);
+  if(!pr.includes(i)){pr.push(i);save();updateHeroBar(t);}
+  const key=clipKey(t,i);
+  const src=SENT_AUDIO[key];
+  if(!src){ if(done)setTimeout(done,80); return; }
+  if(player){player.pause();}
+  const a=audioCache[key]||(audioCache[key]=new Audio(src));
+  a.currentTime=0;a.playbackRate=rate;a.volume=1;
+  a.onended=()=>{if(done)done();};
+  player=a;window._pa=a;a.play().catch(()=>{});
+  return;
+}
+
+/* ---------- speech ---------- */
+let voice=null, rate=store.rate;
+function pickVoice(){
+  if(!("speechSynthesis" in window))return;
+  const vs=speechSynthesis.getVoices()||[];
+  voice=vs.find(v=>/^it[-_]IT/i.test(v.lang))||vs.find(v=>/^it/i.test(v.lang))||null;
+}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(text,done){
+  if(!("speechSynthesis" in window)){toast("المتصفح ده مش بيدعم النطق");return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="it-IT"; u.rate=rate; u.pitch=1;
+  if(voice)u.voice=voice;
+  if(done)u.onend=done;
+  speechSynthesis.speak(u);
+}
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),1700);
+}
+
+/* ---------- helpers ---------- */
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[.,!?;:«»“”"'’()\[\]—–…]/g," ").replace(/\s+/g," ").trim();
+
+function splitWords(it){
+  return it.split(/(\s+)/).map(tok=>{
+    if(/^\s+$/.test(tok))return tok;
+    const w=tok.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
+    if(!w)return esc(tok);
+    return '<span class="w" data-act="word" data-w="'+esc(w)+'">'+esc(tok)+"</span>";
+  }).join("");
+}
+
+/* ---------- header stats ---------- */
+function totals(){
+  let q=0,w=0;
+  TEXTS.forEach(t=>{
+    const b=window.BANCA2&&window.BANCA2.texts[t.id];
+    q+= b ? b.items.length*3+(t.q?t.q.length:0) : (t.b.m.length+t.b.f.length+t.b.e.length+(t.q?t.q.length:0));
+    w+=t.w.length;
+  });
+  ESAME.parti.forEach(p=>{q+=p.A.items.length+p.B.items.length+p.C.items.length;});
+  return {q,w};
+}
+function renderStats(){
+  const t=totals();
+  $("#stats").innerHTML=
+   '<span class="stat"><span class="dot"></span><b>'+TEXTS.length+'</b> نصوص</span>'+
+   '<span class="stat"><b>'+t.q+'</b> سؤال تفاعلي</span>'+
+   '<span class="stat"><b>'+t.w+'</b> كلمة</span>'+
+   '<span class="stat"><b>'+(store.stats.ans||0)+'</b> إجابة</span>';
+}
+
+/* ---------- text view ---------- */
+function chipsHTML(){
+  return TEXTS.map((t,i)=>'<button class="chip '+(i===cur?"on":"")+'" style="--c:'+t.c1+'" data-act="chip" data-i="'+i+'"><span class="n">'+t.n+'</span>'+esc(SHORT[i])+'</button>').join("");
+}
+function heroHTML(t,compact){
+  const pr=store.prog[t.id]||[];
+  const pc=Math.round(pr.length/t.s.length*100);
+  const num=String(TEXTS.indexOf(t)+1).padStart(2,"0");
+  if(compact){
+    return '<div class="thero mini" style="--c1:'+t.c1+';--c2:'+t.c2+'">'+
+     '<div class="wm">'+num+'</div>'+
+     '<div class="mini-in"><div><div class="kicker">Testo '+t.n+'</div><h2>'+esc(t.title)+'</h2></div>'+
+     '<div class="mini-p"><b>'+pc+'%</b><small>'+pr.length+'/'+t.s.length+'</small></div></div></div>';
+  }
+  return '<div class="thero" style="--c1:'+t.c1+';--c2:'+t.c2+'">'+
+   '<div class="wm">'+num+'</div>'+
+   '<div class="kicker">Testo '+t.n+' · '+esc(t.tag)+'</div>'+
+   '<h2>'+esc(t.title)+'</h2>'+
+   '<div class="meta">'+esc(t.author)+(t.author?' · ':'')+esc(t.src)+'</div>'+
+   '<div class="bar"><i style="width:'+pc+'%"></i></div>'+
+   '<div class="barlab">سمعت '+pr.length+' من '+t.s.length+' جملة</div></div>';
+}
+function audioBarHTML(){
+  return '<div class="abar"><span class="lab">السرعة</span><input type="range" id="rate" min="0.5" max="1.3" step="0.1" value="'+rate+'"><b id="rv">'+rate.toFixed(1)+'</b></div>';
+}
+function testoHTML(t){
+  let h=audioBarHTML();
+  h+='<div class="row" style="margin-bottom:10px"><button class="btn" data-act="all">'+ic("play")+' شغّل النص كله</button><button class="btn ghost" data-act="stop">■ إيقاف</button><button class="btn ghost" data-act="togar">إخفاء / إظهار الترجمة</button></div>';
+  h+='<div id="list">';
+  t.s.forEach(([it,ar],i)=>{
+    const has=!!SENT_AUDIO[clipKey(t,i)];
+    h+='<div class="sent" data-i="'+i+'"><div class="hd"><div class="it">'+splitWords(it)+'</div>'+
+       (has?'<button class="play" data-act="sent" data-i="'+i+'" aria-label="نطق">'+ic("play")+'</button>':'')+'</div>'+
+       '<div class="ar">'+esc(ar)+"</div></div>";
+  });
+  h+="</div><p class=\"hint\">اضغط على أي كلمة إيطالية تسمع نطقها</p>";
+  return h;
+}
+function paroleHTML(t){
+  let h='<div class="wt">';
+  t.w.forEach(([it,ar])=>{
+    h+='<div class="r"><button class="play" data-act="word" data-w="'+esc(it)+'">'+ic("play")+'</button><span class="it">'+esc(it)+'</span><span class="ar">'+esc(ar)+"</span></div>";
+  });
+  return h+"</div>";
+}
+function mcqHTML(q,key,idx){
+  const a=ans[key];
+  const opts=q.o.map((o,j)=>{
+    let c="";
+    if(a!==undefined){ if(j===q.a)c="ok"; else if(j===a)c="no"; else c="dim"; }
+    return '<button class="opt '+c+'" data-act="opt" data-k="'+key+'" data-i="'+j+'" '+(a!==undefined?"disabled":"")+'><span class="l">'+LET[j]+'</span><span class="t">'+esc(o)+"</span></button>";
+  }).join("");
+  let fb="";
+  if(a!==undefined){
+    if(a===q.a) fb='<div class="fb ok">'+ic("check")+" صح — إجابة صحيحة</div>";
+    else fb='<div class="fb no">'+ic("x")+" غلط — الصح: "+esc(q.o[q.a])+"</div>";
+    if(q.note) fb+='<div class="fb note">'+esc(q.note)+"</div>";
+  }else fb='<div class="fb"></div>';
+  return '<div class="q" data-k="'+key+'" data-a="'+q.a+'"><div class="qt"><span class="num">'+(idx+1)+'.</span>'+esc(q.q)+"</div><div class=\"opts\">"+opts+"</div>"+fb+"</div>";
+}
+function fillHTML(q,key,idx,mode){
+  const a=Array.isArray(q.a)?q.a:[q.a];
+  const parts=String(q.s).split("___");
+  const before=esc(parts[0]||""), after=esc(parts[1]||"");
+  if(mode==="rev"){
+    return '<div class="q" data-k="'+key+'"><div class="qt"><span class="num">'+(idx+1)+'.</span><span class="fillline">'+before+
+      '<span class="rev" style="cursor:pointer;background:transparent;color:var(--c1);text-decoration:underline dashed;font-weight:700" data-act="rev" data-k="'+key+'" data-a="'+esc(a[0])+'">______</span>'+after+'</span></div></div>';
+  }
+  const st=fil[key];
+  const cls=st?(st.ok?"ok":"no"):"";
+  let fb="";
+  if(st) fb=st.ok?'<div class="fb ok">'+ic("check")+" صح</div>":'<div class="fb no">'+ic("x")+" الصح: "+esc(a[0])+"</div>";
+  else fb='<div class="fb"></div>';
+  return '<div class="q" data-k="'+key+'" data-acc="'+esc(a.join("|"))+'"><div class="qt"><span class="num">'+(idx+1)+'.</span><span class="fillline">'+before+
+   '<input class="fi '+cls+'" data-k="'+key+'" value="'+esc(st?st.val:"")+'" placeholder="..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">'+after+"</span></div>"+fb+"</div>";
+}
+function essayHTML(q,key,idx,mode){
+  const open=!!revealed[key];
+  return '<div class="q" data-k="'+key+'"><div class="qt"><span class="num">'+(idx+1)+'.</span>'+esc(q.q)+(q.p?' <span style="color:var(--mut);font-size:12px">('+esc(q.p)+')</span>':"")+"</div>"+
+   (q.pre?'<div class="mdl" style="background:color-mix(in srgb,var(--c1) 7%,var(--card));border-color:var(--line)">'+esc(q.pre)+"</div>":"")+
+   '<textarea class="ess" placeholder="'+(mode==="ar"?"اكتب إجابتك هنا...":"اكتب إجابتك بالإيطالي هنا...")+'" data-k="'+key+'"></textarea>'+
+   '<div class="row" style="margin-top:8px"><button class="btn ghost" data-act="model" data-k="'+key+'">'+(open?"إخفاء":"الإجابة النموذجية")+"</button></div>"+
+   '<div class="mdl" data-m="'+key+'" '+(open?"":"hidden")+'><span class="h">إجابة نموذجية</span>'+esc(q.a)+"</div></div>";
+}
+function bankHTML(t){
+  const b=window.BANCA2&&window.BANCA2.texts[t.id];
+  if(!b) return "";
+  let h='<div class="qsec"><h3>بنك الأسئلة · سؤال لكل جملة</h3><span class="tag">'+(b.items.length*3)+' سؤال</span></div>';
+  h+='<p class="qlead">كل جملة ليها ٣ أسئلة: اختيار من متعدد، إكمال الناقص، وسؤال مقالي بإجابة نموذجية.</p>';
+  b.items.forEach(it=>{
+    const k=t.id+":b"+it.n;
+    h+='<div class="sbank"><div class="sit"><span class="sn">'+it.n+'</span><span class="stxt">'+esc(it.it)+'</span></div>';
+    h+='<div class="sar">'+esc(it.ar)+'</div>';
+    h+=mcqHTML({q:it.mcq.q,o:it.mcq.options,a:it.mcq.answer},k+":m",0);
+    h+='<div class="fhint">الكلمة الناقصة: '+esc(it.fill.hint)+'</div>';
+    h+=fillHTML({s:String(it.fill.sentence).replace("______","___"),a:it.fill.answer},k+":f",1,"type");
+    h+=essayHTML({q:it.essay.q,a:it.essay.answer},k+":e",2,"ar");
+    h+='</div>';
+  });
+  return h;
+}
+function quizHTML(t){
+  let h="";
+  if(t.q){
+    h+='<div class="qsec"><h3>أسئلة الكتاب على النص</h3><span class="tag">Verifica</span></div>';
+    h+='<p class="qlead">Leggi le domande e scegli la risposta giusta.</p>';
+    t.q.forEach((q,i)=>h+=mcqHTML(q,t.id+":p:"+i,i));
+  }
+  const bank=bankHTML(t);
+  if(bank){
+    h+=bank;
+    return h;
+  }
+  h+='<div class="qsec"><h3><span class="mk">A)</span> اختيار من متعدد</h3><span class="tag">Scegli la risposta</span></div>';
+  t.b.m.forEach((q,i)=>h+=mcqHTML(q,t.id+":m:"+i,i));
+  h+='<div class="qsec"><h3><span class="mk">B)</span> أكمل الفراغ</h3><span class="tag">Completa</span></div>';
+  h+='<p class="qlead">اكتب الكلمة الناقصة بالإيطالي — التصحيح فوري.</p>';
+  t.b.f.forEach((q,i)=>h+=fillHTML(q,t.id+":f:"+i,i,"type"));
+  h+='<div class="qsec"><h3><span class="mk">C)</span> أسئلة بإجابة نموذجية</h3><span class="tag">Rispondi</span></div>';
+  t.b.e.forEach((q,i)=>h+=essayHTML(q,t.id+":e:"+i,i));
+  return h;
+}
+function renderText(){
+  const t=TEXTS[cur];
+  const _vp0=document.getElementById('vplayer');if(_vp0)_vp0.pause();
+  let h=heroHTML(t,false)+videoSecHTML(t)+testoHTML(t);
+  setTimeout(initVP,0);
+  h+='<div class="divlab"><span>بنك الأسئلة · Banca delle domande</span></div>';
+  h+=quizHTML(t);
+  const host=$("#host");
+  host.style.setProperty("--c1",t.c1);
+  host.style.setProperty("--c2",t.c2);
+  host.innerHTML=h;
+}
+function renderChips(){$("#chips").innerHTML=chipsHTML();}
+
+
+/* ---------- video player (site build) ---------- */
+const VPFX="../video/";
+const VRATES=[0.75,1,1.25,1.5];
+const svgPlay='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const svgPause='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const svgBack='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5 9l6 5"/><path d="M5 9h8a6 6 0 0 1 0 12h-2"/></svg>';
+const svgFwd='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l6 5-6 5"/><path d="M19 9h-8a6 6 0 0 0 0 12h2"/></svg>';
+const svgVol='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l4 3.2V6.8L7 10z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>';
+const svgMute='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l4 3.2V6.8L7 10z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>';
+const svgFs='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+function videoSecHTML(t){
+  const n=TEXTS.indexOf(t)+1;
+  return '<div class="vsec"><div class="vlab"><span class="dotp"></span>فيديو شرح النص · Testo '+esc(t.n)+'</div>'+
+  '<div class="vp" id="vp">'+
+    '<video id="vplayer" playsinline webkit-playsinline preload="metadata" src="video/NT'+n+'.mp4"></video>'+
+    '<div class="vmsg" id="vmsg" hidden><b>فيديو الشرح هيوصل قريب</b><span>النص والتمارين شغالين عادي</span></div>'+
+    '<button class="vbig" id="vbig" type="button" aria-label="تشغيل">'+svgPlay+'</button>'+
+    '<input class="vseek" id="vseek" type="range" min="0" max="1000" step="1" value="0" aria-label="شريط الوقت">'+
+    '<div class="vctl">'+
+      '<button class="vb" type="button" data-v="play" aria-label="تشغيل أو إيقاف">'+svgPlay+'</button>'+
+      '<button class="vb" type="button" data-v="back" aria-label="تأخير ١٠ ثوان">'+svgBack+'<span>10</span></button>'+
+      '<button class="vb" type="button" data-v="fwd" aria-label="تقديم ١٠ ثوان">'+svgFwd+'<span>10</span></button>'+
+      '<span class="vt" id="vt">0:00 / 0:00</span>'+
+      '<button class="vb" type="button" data-v="mute" aria-label="الصوت">'+svgVol+'</button>'+
+      '<button class="vb vrate" type="button" data-v="rate" aria-label="سرعة التشغيل">1\u00d7</button>'+
+      '<button class="vb" type="button" data-v="fs" aria-label="ملء الشاشة">'+svgFs+'</button>'+
+    '</div>'+
+  '</div></div>';
+}
+function vfmt(s){s=Math.max(0,Math.floor(s||0));const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0');}
+function initVP(){
+  const v=document.getElementById('vplayer'); if(!v||v.dataset.b)return; v.dataset.b='1';
+  const vp=document.getElementById('vp'), seek=document.getElementById('vseek'), vt=document.getElementById('vt'),
+        big=document.getElementById('vbig'), msg=document.getElementById('vmsg'),
+        bPlay=vp.querySelector('[data-v="play"]'), bMute=vp.querySelector('[data-v="mute"]'), bRate=vp.querySelector('[data-v="rate"]');
+  let hideT=null;
+  const show=()=>{vp.classList.remove('hide-ctl');clearTimeout(hideT);if(!v.paused)hideT=setTimeout(()=>vp.classList.add('hide-ctl'),2600);};
+  const sync=()=>{const d=v.duration||0,p=d?v.currentTime/d:0;seek.value=Math.round(p*1000);seek.style.setProperty('--p',(p*100)+'%');vt.textContent=vfmt(v.currentTime)+' / '+vfmt(d);};
+  const syncPlay=()=>{const p=v.paused;bPlay.innerHTML=p?svgPlay:svgPause;big.style.display=p?'':'none';show();};
+  const reveal=()=>{const r=vp.getBoundingClientRect();if(r.top<8||r.bottom>window.innerHeight-8){try{vp.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}}};
+  v.addEventListener('play',()=>{try{if(player&&!player.paused)player.pause();}catch(e){}reveal();syncPlay();});
+  v.addEventListener('pause',syncPlay);
+  v.addEventListener('timeupdate',sync);
+  v.addEventListener('loadedmetadata',sync);
+  v.addEventListener('progress',sync);
+  v.addEventListener('error',async()=>{
+    msg.hidden=false;big.style.display='none';
+    let missing=false;
+    try{const r=await fetch(v.currentSrc||v.src,{method:'HEAD'});missing=(r.status===404||r.status===410);}catch(e){}
+    msg.innerHTML=missing
+      ? '<b>فيديو الشرح هيوصل قريب</b><span>النص والتمارين شغالين عادي</span>'
+      : '<b>الفيديو مش راضي يفتح</b><span>يمكن النت قطع — اضغط هنا للمحاولة تاني</span>';
+    msg.onclick=()=>{if(missing)return;msg.hidden=true;big.style.display='';v.load();v.play().catch(function(){});};
+  });
+  v.addEventListener('click',()=>{v.paused?v.play():v.pause();});
+  big.addEventListener('click',e=>{e.stopPropagation();v.play();});
+  seek.addEventListener('input',()=>{if(v.duration)v.currentTime=seek.value/1000*v.duration;});
+  seek.addEventListener('change',()=>{if(v.duration)v.currentTime=seek.value/1000*v.duration;});
+  vp.querySelectorAll('.vb').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();const k=b.dataset.v;
+    if(k==='play'){v.paused?v.play():v.pause();}
+    else if(k==='back'){v.currentTime=Math.max(0,v.currentTime-10);}
+    else if(k==='fwd'){v.currentTime=Math.min(v.duration||(v.currentTime+10),v.currentTime+10);}
+    else if(k==='mute'){v.muted=!v.muted;bMute.innerHTML=v.muted?svgMute:svgVol;bMute.classList.toggle('off',v.muted);}
+    else if(k==='rate'){const c=+(v.playbackRate||1).toFixed(2);const i=Math.max(0,VRATES.indexOf(c));const nx=VRATES[(i+1)%VRATES.length];v.playbackRate=nx;bRate.textContent=nx+'\u00d7';}
+    else if(k==='fs'){vfs(vp);}
+    show();
+  }));
+  vp.addEventListener('mousemove',show);
+  document.querySelectorAll('#mainTabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v!=='testi')v.pause();}));
+  sync();syncPlay();
+}
+function vfs(el){
+  const v=el.querySelector('video');
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);
+  }else if(el.requestFullscreen){el.requestFullscreen().catch(function(){});}
+  else if(el.webkitRequestFullscreen){el.webkitRequestFullscreen();}
+  else if(v&&v.webkitEnterFullscreen){v.webkitEnterFullscreen();}
+}
+
+/* ---------- exam view ---------- */
+function renderExam(){
+  const v=$("#v-esame");
+  v.style.setProperty("--c1","#0f3b7a");
+  let h='<div class="paper"><div class="head"><div class="u">'+esc(ESAME.u)+"</div><h2>"+esc(ESAME.titolo)+'</h2><div class="code">IT-TXTP11 · Testi · 48 punti</div><div class="grid">'+
+    ESAME.meta.map(([k,val])=>'<div>'+esc(k)+': <b>'+esc(val)+"</b></div>").join("")+"</div></div>";
+  ESAME.parti.forEach((p,pi)=>{
+    h+='<div class="part"><h3><span class="t"><b>'+p.ar+'</b><span class="lat">'+p.t+'</span></span><span class="pts">'+p.pts+' درجة</span></h3>';
+    ["A","B","C"].forEach(sec=>{
+      const s=p[sec];
+      h+='<div class="sec"><div class="lat">'+esc(s.lab)+' <small>'+esc(s.pts)+'</small></div><div class="ar">'+esc(s.ar)+"</div></div>";
+      s.items.forEach((it,i)=>{
+        const key="e"+pi+sec+i;
+        if(sec==="A")h+=mcqHTML(it,key,i);
+        else if(sec==="B")h+=fillHTML(it,key,i,"rev");
+        else h+=essayHTML(it,key,i,"exam");
+      });
+    });
+    h+="</div>";
+  });
+  h+="</div><p class=\"hint\">الأسئلة بترتيب الورقة الأصلية — الاختيار بيتصحح فورًا، والفراغ تلمسه تظهر الإجابة</p>";
+  v.innerHTML=h;
+}
+
+/* ---------- mock exam ---------- */
+function bank(){
+  const b={m:[],f:[],e:[]};
+  TEXTS.forEach(t=>{
+    t.b.m.forEach((q,i)=>b.m.push(Object.assign({},q,{id:t.id+":m:"+i,tid:t.id,tt:t.title})));
+    t.b.f.forEach((q,i)=>b.f.push(Object.assign({},q,{id:t.id+":f:"+i,tid:t.id,tt:t.title})));
+    t.b.e.forEach((q,i)=>b.e.push(Object.assign({},q,{id:t.id+":e:"+i,tid:t.id,tt:t.title})));
+  });
+  return b;
+}
+function pick(list,n,usedArr){
+  let avail=list.filter(x=>!usedArr.includes(x.id));
+  if(avail.length<n){usedArr.length=0;avail=list.slice();}
+  const out=[],usedT=new Set();
+  const pool=avail.slice().sort(()=>Math.random()-.5);
+  for(const x of pool){ if(out.length>=n)break; if(usedT.has(x.tid))continue; out.push(x); usedT.add(x.tid); }
+  for(const x of pool){ if(out.length>=n)break; if(out.includes(x))continue; out.push(x); }
+  out.forEach(x=>usedArr.push(x.id));
+  return out;
+}
+function newPaper(){
+  Object.keys(ans).forEach(k=>{if(/^[mfe]\d+$/.test(k))delete ans[k];});
+  Object.keys(fil).forEach(k=>{if(/^[mfe]\d+$/.test(k))delete fil[k];});
+  Object.keys(revealed).forEach(k=>{if(/^[mfe]\d+$/.test(k))delete revealed[k];});
+  const b=bank();
+  const parts=[];
+  ["PRIMA PARTE","SECONDA PARTE","TERZA PARTE"].forEach((t,i)=>{
+    parts.push({t:t,ar:["الجزء الأول","الجزء الثاني","الجزء الثالث"][i],
+      m:pick(b.m,4,store.used.m), f:pick(b.f,2,store.used.f), e:pick(b.e,2,store.used.e)});
+  });
+  curPaper=parts; save(); renderMock(true);
+}
+function renderMock(fresh){
+  const v=$("#v-mock");
+  v.style.setProperty("--c1","#2b62d9");
+  const b=bank();
+  let h='<div class="mockbar"><button class="btn pri" data-act="newpaper">امتحان جديد</button>'+
+   '<span class="pill">البنك: <b>'+b.m.length+'</b> اختيار · <b>'+b.f.length+'</b> فراغ · <b>'+b.e.length+'</b> مقالي</span></div>';
+  h+='<div class="score"><span>النتيجة: <b id="sc">0</b> من <b id="sct">0</b></span><span class="pill" id="scp">لسه ما بدأتش</span></div>';
+  if(!curPaper){v.innerHTML=h+'<p class="hint">اضغط «امتحان جديد» يبنيلك ورقة كاملة بالهيكل الأصلي: ٣ أجزاء × ١٦ درجة.</p>';return;}
+  h+='<div class="paper"><div class="head"><div class="u">'+esc(ESAME.u)+"</div><h2>امتحان تجريبي</h2><div class=\"code\">Prova simulata · 48 punti · 3 parti</div></div>";
+  curPaper.forEach((p,pi)=>{
+    h+='<div class="part"><h3><span class="t"><b>'+p.ar+'</b><span class="lat">'+p.t+'</span></span><span class="pts">١٦ درجة</span></h3>';
+    h+='<div class="sec"><div class="lat">A) Scegliere la risposta giusta <small>4 punti</small></div><div class="ar">اختر الإجابة الصحيحة</div></div>';
+    p.m.forEach((q,i)=>{q.key="m"+pi+i;h+=mcqHTML(q,q.key,i);});
+    h+='<div class="sec"><div class="lat">B) Completare le seguenti frasi <small>4 punti</small></div><div class="ar">أكمل الفراغ — اكتب بالإيطالي</div></div>';
+    p.f.forEach((q,i)=>{q.key="f"+pi+i;h+=fillHTML(q,q.key,i,"type");});
+    h+='<div class="sec"><div class="lat">C) Rispondere alle seguenti domande <small>8 punti</small></div><div class="ar">أجب ثم قارن بالإجابة النموذجية</div></div>';
+    p.e.forEach((q,i)=>{q.key="e"+pi+i;h+=essayHTML(q,q.key,i,"mock");});
+    h+="</div>";
+  });
+  h+="</div>";
+  v.innerHTML=h;
+  updateScore();
+  if(fresh)window.scrollTo({top:0,behavior:"smooth"});
+}
+function updateScore(){
+  if(!curPaper)return;
+  let ok=0,tot=0;
+  curPaper.forEach((p,pi)=>{
+    p.m.forEach((q,i)=>{tot++;const k="m"+pi+i;if(ans[k]!==undefined&&ans[k]===q.a)ok++;});
+    p.f.forEach((q,i)=>{tot++;const k="f"+pi+i;if(fil[k]&&fil[k].ok)ok++;});
+  });
+  const sc=$("#sc"),sct=$("#sct"),scp=$("#scp");
+  if(sc)sc.textContent=ok; if(sct)sct.textContent=tot;
+  if(scp)scp.textContent=ok===0?"لسه ما بدأتش":(ok===tot?"كل الإجابات صح 🎉":"كمّل");
+}
+
+
+/* ---------- guida ---------- */
+function renderGuide(){
+  const v=$("#v-guida");
+  v.style.setProperty("--c1","#0f3b7a");
+  let h='<div class="guide">';
+  h+='<div class="gcard"><h3><span class="n">؟</span> سؤالين بيجوا في كل امتحان</h3>'+
+   '<p class="lead">في ورقة التخلفات فيه نوعين من الأسئلة بيلخبطوا: سؤال رأي شخصي، وسؤال إعادة صياغة. الاتنين مش حفظ، الاتنين مهارة — وطريقة الإجابة ثابتة تقدر تتدرب عليها.</p></div>';
+
+  /* --- 1 --- */
+  h+='<div class="gcard"><h3><span class="n">١</span> سؤال الرأي</h3><div class="gsub">Qual è il testo che ti è piaciuto di più? E perché?</div>'+
+   '<p class="lead">المصحح مش عايز يعرف إيه النص اللي «حلو». عايز يشوف: هل فهمت النص؟ هل تقدر تدعم رأيك بدليل منه؟ الإجابة من غير دليل = درجة ضايعة، حتى لو رأيك صح.</p>'+
+   '<ol class="steps">'+
+   '<li><b>ابدأ بالرأي في جملة واحدة</b> — اسم النص + إنه عجبك. من غير مقدمات طويلة.</li>'+
+   '<li><b>ادّي سببين</b> من النص نفسه: الشخصية، الحدث، الأسلوب، النهاية.</li>'+
+   '<li><b>اذكر مشهد صغير</b> من النص يثبت السبب (مش لازم اقتباس حرفي، يكفي «quando...»).</li>'+
+   '<li><b>اقفل بجملة</b> تربط السبب بأثر النص فيك: علّمني حاجة، خلاني أفكر، ضحكني.</li>'+
+   '</ol>'+
+   '<div class="ex"><span class="h">نموذج ١ — La volpe e il riccio</span>'+
+   '<div class="it">Il testo che mi è piaciuto di più è «La volpe e il riccio» di Raffaele La Capria. Mi è piaciuto perché la storia è breve ma dice una cosa importante: non serve sapere fare tutto. La volpe è furba e prova tanti modi per mangiare il riccio, però il riccio si salva sempre, perché sa fare una cosa sola e la fa bene. Per esempio, quando la volpe fa un balzo, il riccio diventa una palla spinosa e la volpe si ferisce la bocca. Questa storia mi ha fatto capire che ognuno ha la sua forza.</div>'+
+   '<div class="ar">النص اللي عجبني أكتر هو «الثعلبة والقنفذ». عجبني لأنه قصير لكن بيقول حاجة مهمة: مش لازم تعرف تعمل كل حاجة. الثعلبة شاطرة وبتجرب طرق كتير، لكن القنفذ بينجو دايمًا لأنه بيعرف يعمل حاجة واحدة ويعملها صح. مثلًا لما الثعلبة بتنط، القنفذ بيتحول لكورة شوك والثعلبة بتتجرح في بقها. الحكاية دي فهمتني إن كل واحد ليه قوته.</div></div>'+
+   '<div class="ex"><span class="h">نموذج ٢ — Bianca</span>'+
+   '<div class="it">Ho preferito «Bianca» di Natalia Ginzburg perché parla di un’amicizia vera, non perfetta. Mi è piaciuto il modo in cui le due amiche si dicono la verità: se la narratrice prova invidia, glielo dice. Per esempio, Bianca le dice che fa ridere quando resta aggrappata al reticolato della pista di pattinaggio. In conclusione, questo testo mi è piaciuto perché mostra che un’amica vera non ti dice sempre quello che vuoi sentire.</div>'+
+   '<div class="ar">فضلت «بيانكا» لأنها بتتكلم عن صداقة حقيقية مش مثالية. عجبني إن الصاحبتين بيقولوا لبعض الحقيقة: لو البطلة حسّت بغيرة بتقولها. مثلًا بيانكا بتقولها إنها بتضحك عليها لما تتعلق في شبك حلبة التزلج. في الختام، النص عجبني لأنه بيوضح إن الصاحب الحقيقي مش بيقولك دايمًا اللي تحب تسمعه.</div></div>'+
+   '<p style="margin-top:12px"><b>عبارات جاهزة تحفظها وتستخدمها:</b></p>'+
+   '<table class="phr">'+
+   '<tr><td>Il testo che mi è piaciuto di più è…</td><td>النص اللي عجبني أكتر هو…</td></tr>'+
+   '<tr><td>Mi è piaciuto perché… / Ho preferito … perché…</td><td>عجبني لأنه… / فضّلت … لأن…</td></tr>'+
+   '<tr><td>Secondo me…</td><td>في رأيي…</td></tr>'+
+   '<tr><td>Per esempio, quando…</td><td>مثلًا، عندما…</td></tr>'+
+   '<tr><td>La storia parla di…</td><td>الحكاية بتتكلم عن…</td></tr>'+
+   '<tr><td>Il personaggio che preferisco è… perché…</td><td>الشخصية اللي بفضلها هي… لأن…</td></tr>'+
+   '<tr><td>In conclusione… / Alla fine…</td><td>في الختام… / في الآخر…</td></tr>'+
+   '</table>'+
+   '<div class="bad"><b>خد بالك:</b> إجابة من غير سبب من النص بتاخد درجة ضعيفة.<div class="it" style="margin:7px 0;font:15px/1.7 Georgia,serif;direction:ltr;text-align:left;color:var(--no)">Mi è piaciuto perché è bello e interessante. ✗</div>والمصحح بيكره النسخ من النص: لازم كلامك أنت، مش كلام الكاتب.</div>'+
+   '</div>';
+
+  /* --- 2 --- */
+  h+='<div class="gcard"><h3><span class="n">٢</span> إعادة الصياغة</h3><div class="gsub">Riscrivere il paragrafo con parole tue</div>'+
+   '<p class="lead">المطلوب: نفس المعنى، نفس الحقائق، لكن بكلامك. مش ترجمة، ومش نسخ، ومش تلخيص قصير أوي — الفقرة بتبقى بنفس حجمها تقريبًا.</p>'+
+   '<ol class="steps">'+
+   '<li><b>اقرأ الفقرة مرتين</b> وحدد ٣ أو ٤ أفكار بس (مين، إيه، ليه، إزاي).</li>'+
+   '<li><b>ابعد عينك عن الورقة</b> واكتب من فهمك. لو نسيت تفصيلة ارجع بس للتفصيلة دي.</li>'+
+   '<li><b>غيّر الشكل</b>: ابدأ بترتيب مختلف، استخدم مرادفات، واربط بـ <bdi dir="ltr">ma / però / perché / quindi</bdi>.<div class="syn" dir="ltr">grande &rarr; molto alto &middot; comodo &rarr; utile</div></li>'+
+   '<li><b>متغيّرش الحقائق</b>: نفس الأسماء، نفس الأرقام، نفس العلاقات (مين صاحب مين، مين عمل إيه).</li>'+
+   '<li><b>راجع في الآخر</b>: مفيش جملة منقولة حرفيًا؟ مفيش فكرة ناقصة؟</li>'+
+   '</ol>'+
+   '<div class="ex"><span class="h">النص الأصلي — Parla Matteo</span>'+
+   '<div class="it">Giacomo è altissimo, ma non mi fa paura perché siamo amici. È comodo avere un amico così grosso, perché mi difende da quelli che mi danno fastidio. Porto l’apparecchio ai denti e molti mi prendono in giro perché quando parlo non si capisce niente. Se c’è Giacomo, nessuno però dice una parola, né in faccia né dietro le spalle.</div></div>'+
+   '<div class="ex"><span class="h">إعادة صياغة بنفس المعنى</span>'+
+   '<div class="it">Il mio amico Giacomo è molto alto, però con me è gentile e non mi spaventa. Avere un amico grande è utile, perché mi protegge da chi mi prende in giro. Io porto l’apparecchio ai denti e parlo male, e per questo molti ridono di me. Ma quando c’è Giacomo, tutti stanno zitti: nessuno parla male di me, né davanti né dietro.</div>'+
+   '<div class="ar">نفس الأفكار بالترتيب، بس بـ: «molto alto» بدل «altissimo»، «utile» بدل «comodo»، «mi protegge» بدل «mi difende»، وربط مختلف (però / ma). مفيش جملة منقولة زي ما هي، ومفيش معلومة اتغيرت.</div></div>'+
+   '<div class="bad"><b>أخطاء بتضيّع الدرجة:</b> تنسخ الجملة وتغيّر كلمة واحدة · تغيّر اسم أو معلومة (تقول Giacomo è basso) · تترجم للعربي وتكتب إيطالي حرفي · تنسى آخر فكرة في الفقرة · تكتب سطرين وتسيب الباقي.</div>'+
+   '<p style="margin-top:10px"><b>عبارات بتساعدك في الربط:</b> però / ma / invece (لكن) · perché (لأن) · quindi / per questo (عشان كده) · inoltre / anche (كمان) · all’inizio / alla fine (في الأول / في الآخر).</p>'+
+   '</div>';
+
+  /* --- 3 --- */
+  h+='<div class="gcard"><h3><span class="n">٣</span> توزيع الوقت في الامتحان</h3><div class="gsub">Due ore · 48 punti · 3 parti</div>'+
+   '<ol class="steps">'+
+   '<li>الورقة ٣ أجزاء × ١٦ درجة. ادّي كل جزء <b>٣٥ دقيقة</b> تقريبًا.</li>'+
+   '<li>ابدأ بالاختيار (٤ درجات) — سريع، وبعدين الفراغ، وبعدين المقالي.</li>'+
+   '<li>سيب <b>١٠ دقايق</b> للأسئلة المقالية في كل جزء. سؤال الرأي وإعادة الصياغة بياخدوا وقت أكتر من الاختيار.</li>'+
+   '<li>لو وقفت في سؤال، علّمه وارجع له في الآخر — متسيبش سؤال فاضي.</li>'+
+   '<li>راجع في آخر ٥ دقايق: الفراغات اللي نسيتها، والهمزات والعلامات (à, è, é, ù).</li>'+
+   '</ol>'+
+   '<p class="lead">تقدر تتدرب على الشكل ده في تبويب «امتحان تجريبي» — كل مرة بيجيبلك ورقة جديدة بنفس التوزيع.</p>'+
+   '</div>';
+
+  h+='</div>';
+  v.innerHTML=h;
+}
+
+/* ---------- interactions ---------- */
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]");
+  if(!el)return;
+  const act=el.dataset.act;
+
+  if(act==="chip"){cur=+el.dataset.i;renderChips();renderText();window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(act==="word"){
+    const wEl=el.closest(".sent");
+    if(el.classList.contains("w")){el.classList.add("pop");setTimeout(()=>el.classList.remove("pop"),420);}
+    if(wEl){playSent(+wEl.dataset.i);}
+    store.stats.played=(store.stats.played||0)+1;save();renderStats();return;
+  }
+  if(act==="sent"){playSent(+el.dataset.i);renderStats();return;}
+  if(act==="all"){
+    const t=TEXTS[cur]; let stop=false; let audioMode=!!SENT_AUDIO[clipKey(t,0)];
+    const rows=$$(".sent");
+    const go=i=>{
+      if(stop||i>=rows.length)return;
+      playSent(i,()=>go(i+1));
+      if(audioMode&&!SENT_AUDIO[clipKey(t,i)]){setTimeout(()=>go(i+1),2200);}
+    };
+    window._stopAll=()=>{stop=true;if(player)player.pause();speechSynthesis.cancel();};
+    go(0);renderStats();return;
+  }
+  if(act==="stop"){if(window._stopAll)window._stopAll();speechSynthesis.cancel();$$(".sent").forEach(s=>s.classList.remove("playing"));return;}
+  if(act==="togar"){$("#list").classList.toggle("hidear");return;}
+
+  if(act==="opt"){
+    const btn=el,k=btn.dataset.k,i=+btn.dataset.i;
+    if(ans[k]!==undefined)return;
+    const q=btn.closest(".q"), a=+q.dataset.a;
+    ans[k]=i;
+    const opts=$$(".opt",q);
+    opts.forEach((o,j)=>{
+      o.disabled=true;
+      if(j===a)o.classList.add("ok");
+      else if(j===i)o.classList.add("no");
+      else o.classList.add("dim");
+    });
+    const fb=$(".fb",q);
+    if(fb){
+      if(i===a){fb.className="fb ok";fb.innerHTML=ic("check")+" صح — إجابة صحيحة";}
+      else{fb.className="fb no";fb.innerHTML=ic("x")+" غلط — الصح: "+esc(opts[a].querySelector(".t").textContent);}
+    }
+    store.stats.ans=(store.stats.ans||0)+1;save();renderStats();updateScore();return;
+  }
+
+  if(act==="rev"){
+    const a=el.dataset.a;
+    const s=document.createElement("span");
+    s.className="rev";s.textContent=a;
+    el.replaceWith(s);return;
+  }
+
+  if(act==="model"){
+    const k=el.dataset.k, box=document.querySelector('.mdl[data-m="'+k+'"]');
+    if(!box)return;
+    const hide=!box.hidden;
+    box.hidden=hide;
+    revealed[k]=!hide;
+    el.textContent=hide?"الإجابة النموذجية":"إخفاء";
+    return;
+  }
+
+
+  if(act==="newpaper"){newPaper();return;}
+  if(act==="theme"){toggleTheme();return;}
+});
+
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.id==="rate"){rate=+el.value;store.rate=rate;save();const rv=$("#rv");if(rv)rv.textContent=rate.toFixed(1);}
+});
+
+document.addEventListener("keydown",e=>{
+  const el=e.target;
+  if(el.classList&&el.classList.contains("fi")&&e.key==="Enter"){e.preventDefault();checkFill(el);}
+});
+
+document.addEventListener("blur",e=>{
+  const el=e.target;
+  if(el.classList&&el.classList.contains("fi"))checkFill(el);
+},true);
+
+function checkFill(input){
+  const k=input.dataset.k;
+  const q=input.closest(".q");
+  const acc=(q.dataset.acc||"").split("|").filter(Boolean);
+  const v=input.value.trim();
+  if(!v)return;
+  const ok=acc.some(a=>norm(a)===norm(v));
+  input.classList.toggle("ok",ok);input.classList.toggle("no",!ok);
+  fil[k]={ok:ok,val:v};
+  const fb=$(".fb",q);
+  if(fb){
+    if(ok){fb.className="fb ok";fb.innerHTML=ic("check")+" صح";}
+    else{fb.className="fb no";fb.innerHTML=ic("x")+" الصح: "+esc(acc[0]||"");}
+  }
+  store.stats.ans=(store.stats.ans||0)+1;save();renderStats();updateScore();
+}
+
+/* ---------- theme ---------- */
+function applyTheme(){
+  const dark=store.theme?store.theme==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches;
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  const b=$("#theme"); if(b)b.innerHTML=dark?ic("sun"):ic("moon");
+}
+function toggleTheme(){
+  const cur2=document.documentElement.getAttribute("data-theme");
+  store.theme=cur2==="dark"?"light":"dark";save();applyTheme();
+}
+
+/* ---------- tabs ---------- */
+function bindMain(){
+  $$("#mainTabs button").forEach(b=>b.onclick=()=>{
+    $$("#mainTabs button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    $$(".view").forEach(v=>v.classList.remove("on"));
+    const v=$("#v-"+b.dataset.v); v.classList.add("on");
+    if(b.dataset.v==="mock"&&!curPaper){}
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+
+/* ---------- boot ---------- */
+applyTheme();
+renderStats();
+renderChips();
+renderText();
+renderExam();
+renderMock(false);
+renderGuide();
+bindMain();
+$("#theme").addEventListener("click",toggleTheme);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)pickVoice();});
+
+/* the 201 clips arrive in a separate deferred file: add the per-sentence play buttons
+   that were skipped while the clips were still downloading (no re-render, playback untouched) */
+window.__audioLoaded=function(){
+  if(!window.SENT_AUDIO)return;
+  for(const k in window.SENT_AUDIO)SENT_AUDIO[k]=window.SENT_AUDIO[k];
+  const t=TEXTS[cur];if(!t)return;
+  $$('#host .sent[data-i]').forEach(row=>{
+    const i=+row.dataset.i;
+    if(!SENT_AUDIO[clipKey(t,i)])return;
+    const hd=row.querySelector('.hd');
+    if(hd&&!hd.querySelector('[data-act="sent"]')){
+      const b=document.createElement('button');
+      b.className='play';b.dataset.act='sent';b.dataset.i=i;b.setAttribute('aria-label','نطق');
+      b.innerHTML=ic('play');hd.appendChild(b);
+    }
+  });
+};
+</script>
+</body>
+</html>
